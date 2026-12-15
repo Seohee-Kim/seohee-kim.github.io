@@ -520,28 +520,9 @@ kbd,
   }
 }
 
-/* 글 페이지: 목차를 최근 업데이트, 인기 태그보다 위에 둔다 (목차는 박스 없이) */
-@media (min-width: 1200px) {
-  #panel-wrapper:has(#toc-wrapper) {
-    display: flex;
-    flex-direction: column;
-
-    #toc-wrapper {
-      order: -1;
-      z-index: 2;
-      margin-top: 2rem;
-      background: var(--main-bg);
-    }
-
-    /* 목차가 아래에 있을 때 쓰던 위쪽 가림막이라 필요 없다 */
-    .toc-border-cover {
-      display: none;
-    }
-
-    .access {
-      margin-top: 1rem;
-    }
-  }
+/* 글 페이지: 오른쪽 패널에는 목차만 둔다 (최근 업데이트, 인기 태그는 목록 페이지에서만 보인다) */
+main:has(article[data-toc]) + #panel-wrapper .access {
+  display: none;
 }
 
 /* 7. 태그 칩 (오른쪽 패널, 글 하단, 태그 페이지) */

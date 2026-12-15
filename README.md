@@ -41,6 +41,6 @@ Home → DA → DE → DS → AI → Tags → Archives → About
 - [화면 모드 전환 스크립트](assets/js/theme-switch.js)에서 검색창 오른쪽의 전환 버튼을 만든다.
 - [글꼴과 스크립트 설정](_includes/metadata-hook.html)에서 Pretendard Variable, 다크 모드 기본값, 화면 모드 전환 스크립트를 불러온다.
 - [섹션 글 목록](_includes/section-list.html)에서 DA, DE, DS, AI 탭의 글 목록을 홈 목록과 같은 모양으로 그린다.
-- 글 페이지의 오른쪽 패널은 목차를 맨 위에 두고, 최근 업데이트와 인기 태그를 그 아래에 둔다.
+- 글 페이지의 오른쪽 패널에는 목차만 둔다. 최근 업데이트와 인기 태그는 목록 페이지에서만 보인다.
 - [문구 설정](_data/locales/ko-KR.yml)에서 푸터와 글 하단 라이선스 문구를 영어로 바꾼다. 적지 않은 문구는 테마의 한국어 문구를 쓴다.
 - [아이콘 설정](_sass/site-icons.scss)에서 테마의 Font Awesome 아이콘 클래스를 [Lucide 아이콘](assets/icons/lucide/)과 [브랜드 로고](assets/icons/brands/)로 바꿔 그린다. Lucide는 ISC 라이선스, 브랜드 로고는 Simple Icons(CC0)를 쓴다.
