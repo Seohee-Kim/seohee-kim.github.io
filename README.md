@@ -36,4 +36,6 @@ Home → DA → DE → DS → AI → Tags → Archives → About
 ## 디자인
 
 - [테마 스타일](assets/css/jekyll-theme-chirpy.scss)에서 Chirpy의 밝은 모드와 어두운 모드 색상, 글꼴, 카드와 사이드바 스타일을 설정한다.
-- [글꼴 설정](_includes/metadata-hook.html)에서 Pretendard Variable을 불러온다.
+- 링크, 태그, 버튼, 메뉴의 호버와 포커스는 모두 메인 컬러 한 가지로 표시한다.
+- [화면 모드 전환 스크립트](assets/js/theme-switch.js)에서 상단 바의 라이트 모드와 다크 모드 전환 버튼을 만든다.
+- [글꼴과 스크립트 설정](_includes/metadata-hook.html)에서 Pretendard Variable과 화면 모드 전환 스크립트를 불러온다.

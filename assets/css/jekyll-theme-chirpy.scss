@@ -20,6 +20,13 @@
 
 /* ==========================================================
    Linear style overrides
+
+   상호작용 규칙 (모든 요소 공통)
+   1. 마우스를 올리면 글자는 메인 컬러로 바뀐다.
+   2. 테두리가 있는 요소(태그, 버튼)는 테두리와 옅은 배경도 메인 컬러로 바뀐다.
+   3. 면 단위 요소(메뉴, 글 목록 행, 드롭다운 항목)는 메인 컬러의 아주 옅은 배경을 쓴다.
+   4. 현재 위치(선택된 메뉴, 현재 페이지)는 메인 컬러 배경과 진한 글자로 표시한다.
+   5. 키보드 포커스는 메인 컬러 2px 윤곽선으로 표시한다.
    ========================================================== */
 
 /* 0. 팔레트 (다크 배경을 #444444로 바꾸려면 $dark-bg 한 줄만 수정) */
@@ -27,32 +34,52 @@ $dark-bg: #3e3f42;
 $dark-sidebar: color.adjust($dark-bg, $lightness: -3%);
 $dark-surface: color.adjust($dark-bg, $lightness: 3%);
 $dark-border: color.adjust($dark-bg, $lightness: 8%);
+$dark-code-bg: color.adjust($dark-bg, $lightness: -4%);
 $dark-heading: #f5f6f7;
 $dark-text: #dcdee2;
 $dark-muted: #b4b7bd;
 $dark-link: #b4bbff;
 $dark-accent: #8b93ff;
+$dark-green: #6fcf97;
+$dark-amber: #f2c94c;
+$dark-red: #ff8a8a;
 
 $light-bg: #fcfcfd;
 $light-sidebar: #f5f5f7;
 $light-surface: #f7f7f8;
 $light-border: #e4e4e7;
+$light-code-bg: #f4f4f6;
 $light-heading: #1b1c1f;
 $light-text: #3c4149;
 $light-muted: #6b6f76;
 $light-link: #4f5bc4;
 $light-accent: #5e6ad2;
+$light-green: #1f8a57;
+$light-amber: #b26b00;
+$light-red: #c93b3b;
+
+@function rgb-triplet($c) {
+  @return '#{color.channel($c, "red", $space: rgb)}, #{color.channel($c, "green", $space: rgb)}, #{color.channel($c, "blue", $space: rgb)}';
+}
 
 /* 1. 색상 토큰 */
 @mixin linear-tokens(
-  $bg, $sidebar, $surface, $border,
+  $bg, $sidebar, $surface, $border, $code-bg,
   $heading, $text, $muted, $link, $accent,
+  $green, $amber, $red,
   $hover, $topbar-bg, $mask
 ) {
+  /* 상호작용 토큰 */
+  --interaction-text: #{$link};
+  --interaction-bg: #{rgba($accent, 0.14)};
+  --interaction-bg-subtle: #{rgba($accent, 0.07)};
+  --interaction-border: #{rgba($accent, 0.6)};
+  --interaction-focus: #{$link};
+
+  /* 바탕과 글자 */
   --main-bg: #{$bg};
   --mask-bg: #{$mask};
   --main-border-color: #{$border};
-
   --text-color: #{$text};
   --text-muted-color: #{$muted};
   --text-muted-highlight-color: #{$text};
@@ -61,10 +88,6 @@ $light-accent: #5e6ad2;
   --blockquote-border-color: #{$border};
   --blockquote-text-color: #{$muted};
   --link-color: #{$link};
-  --interaction-text: #{$link};
-  --interaction-bg: #{rgba($accent, 0.12)};
-  --interaction-border: #{rgba($accent, 0.55)};
-  --interaction-focus: #{$link};
   --link-underline-color: #{rgba($link, 0.4)};
   --button-bg: #{$surface};
   --btn-border-color: #{$border};
@@ -73,33 +96,39 @@ $light-accent: #5e6ad2;
   --card-header-bg: #{$surface};
   --checkbox-color: #{$muted};
   --checkbox-checked-color: #{$accent};
+  --img-bg: #{$surface};
+  --shimmer-bg: linear-gradient(90deg, transparent 0%, #{rgba($muted, 0.14)} 50%, transparent 100%);
+
+  /* 메뉴 */
   --menu-bg: #{$surface};
   --menu-border-color: #{$border};
   --menu-shadow-color: rgb(0 0 0 / 16%);
   --menu-active-color: #{$heading};
-  --menu-highlight-bg: #{$hover};
+  --menu-highlight-bg: var(--interaction-bg-subtle);
 
+  /* 사이드바 */
   --site-title-color: #{$heading};
   --site-subtitle-color: #{$muted};
   --sidebar-bg: #{$sidebar};
   --sidebar-border-color: #{$border};
   --sidebar-muted-color: #{$muted};
   --sidebar-active-color: #{$heading};
-  --sidebar-hover-bg: #{$hover};
+  --sidebar-hover-bg: var(--interaction-bg-subtle);
   --sidebar-btn-bg: #{$surface};
   --sidebar-btn-color: #{$muted};
   --avatar-border-color: #{$border};
 
+  /* 상단 바 */
   --topbar-bg: #{$topbar-bg};
   --topbar-text-color: #{$text};
   --search-border-color: #{$border};
   --search-icon-color: #{$muted};
-  --input-focus-border-color: #{$accent};
+  --input-focus-border-color: var(--interaction-border);
 
+  /* 홈과 글 */
   --post-list-text-color: #{$text};
   --btn-patinator-text-color: #{$text};
   --btn-paginator-hover-color: var(--interaction-bg);
-
   --toc-highlight: #{$link};
   --toc-popup-border-color: #{$border};
   --tag-hover: var(--interaction-bg);
@@ -110,46 +139,75 @@ $light-accent: #5e6ad2;
   --tb-odd-bg: #{$surface};
   --tb-even-bg: #{$bg};
   --tb-border-color: #{$border};
-  --footnote-target-bg: #{rgba($accent, 0.24)};
+  --footnote-target-bg: var(--interaction-bg);
   --btn-share-color: #{$muted};
   --btn-share-hover-color: var(--interaction-text);
   --card-bg: #{$surface};
-  --card-hover-bg: #{$hover};
+  --card-hover-bg: var(--interaction-bg-subtle);
   --card-shadow: none;
   --kbd-wrap-color: #{$border};
   --kbd-text-color: #{$text};
   --kbd-bg-color: #{$surface};
 
-  --categories-border: #{$border};
-  --categories-hover-bg: #{$hover};
-  --categories-icon-hover-color: #{$heading};
+  /* 알림 박스: 같은 투명도의 옅은 배경과 상태색 아이콘 */
+  --prompt-text-color: #{$text};
+  --prompt-tip-bg: #{rgba($green, 0.12)};
+  --prompt-tip-icon-color: #{$green};
+  --prompt-info-bg: var(--interaction-bg);
+  --prompt-info-icon-color: #{$link};
+  --prompt-warning-bg: #{rgba($amber, 0.12)};
+  --prompt-warning-icon-color: #{$amber};
+  --prompt-danger-bg: #{rgba($red, 0.12)};
+  --prompt-danger-icon-color: #{$red};
 
+  /* 카테고리, 아카이브 */
+  --categories-border: #{$border};
+  --categories-hover-bg: var(--interaction-bg-subtle);
+  --categories-icon-hover-color: var(--interaction-text);
   --timeline-color: #{$border};
   --timeline-node-bg: #{$muted};
   --timeline-year-dot-color: #{$border};
 
+  /* 코드 */
   --language-border-color: #{$border};
-  --highlight-bg-color: #{$surface};
+  --highlight-bg-color: #{$code-bg};
+  --highlighter-rouge-color: #{$heading};
   --highlight-lineno-color: #{$muted};
   --inline-code-bg: #{$hover};
+  --code-color: #{$text};
   --code-header-text-color: #{$muted};
   --code-header-muted-color: #{$border};
   --code-header-icon-color: #{$muted};
+  --clipboard-checked-color: #{$green};
+  --filepath-text-color: #{$text};
+
+  /* Bootstrap 기본 파란색을 메인 컬러로 교체 */
+  --bs-primary: #{$accent};
+  --bs-primary-rgb: #{rgb-triplet($accent)};
+  --bs-link-color: #{$link};
+  --bs-link-color-rgb: #{rgb-triplet($link)};
+  --bs-link-hover-color: #{$link};
+  --bs-link-hover-color-rgb: #{rgb-triplet($link)};
+  --bs-focus-ring-color: #{rgba($accent, 0.35)};
+  --bs-border-color: #{$border};
+  --bs-tertiary-bg: #{$surface};
 }
 
 @mixin linear-light {
   @include linear-tokens(
-    $light-bg, $light-sidebar, $light-surface, $light-border,
+    $light-bg, $light-sidebar, $light-surface, $light-border, $light-code-bg,
     $light-heading, $light-text, $light-muted, $light-link, $light-accent,
-    rgb(0 0 0 / 4%), rgba($light-bg, 0.72), rgb(0 0 0 / 24%)
+    $light-green, $light-amber, $light-red,
+    rgb(0 0 0 / 5%), rgba($light-bg, 0.8), rgb(0 0 0 / 24%)
   );
 }
 
 @mixin linear-dark {
   @include linear-tokens(
-    $dark-bg, $dark-sidebar, $dark-surface, $dark-border,
+    $dark-bg, $dark-sidebar, $dark-surface, $dark-border, $dark-code-bg,
     $dark-heading, $dark-text, $dark-muted, $dark-link, $dark-accent,
-    rgb(255 255 255 / 6%), rgba($dark-bg, 0.72), rgb(0 0 0 / 40%)
+    $dark-green, $dark-amber, $dark-red,
+    rgb(255 255 255 / 7%), rgba($dark-bg, 0.8), rgb(0 0 0 / 40%)
   );
 }
 
@@ -162,7 +220,7 @@ $light-accent: #5e6ad2;
   @include linear-dark;
 }
 
-/* 시스템 설정을 따르는 모드 (기본값) */
+/* 시스템 설정을 따르는 모드 (스크립트가 실행되기 전 첫 화면) */
 :root:not([data-bs-theme]) {
   @media (prefers-color-scheme: light) {
     @include linear-light;
@@ -186,7 +244,21 @@ h1, h2, h3, h4,
   letter-spacing: -0.022em;
 }
 
-/* 3. 왼쪽 사이드바: 앱 내비게이션처럼 촘촘하게 */
+/* 테마 곳곳에 남아 있는 Lato, Oswald, sans-serif 지정을 본문 글꼴로 통일 */
+kbd,
+.pagination,
+#archives span.day,
+#topbar-title,
+.tag span {
+  font-family: inherit !important;
+}
+
+::selection {
+  background: var(--interaction-bg);
+  color: var(--heading-color);
+}
+
+/* 3. 왼쪽 사이드바 */
 #sidebar {
   border-right: 1px solid var(--sidebar-border-color);
 
@@ -204,6 +276,10 @@ h1, h2, h3, h4,
   .site-title {
     font-size: 1.125rem;
     margin-top: 0.75rem;
+
+    &:hover {
+      color: var(--interaction-text);
+    }
   }
 
   .site-subtitle {
@@ -222,24 +298,190 @@ h1, h2, h3, h4,
       font-weight: 500;
       font-size: 0.875rem;
       color: var(--sidebar-muted-color);
+      transition: color 0.15s ease, background-color 0.15s ease;
 
       i {
         margin-right: 0.75rem;
-        opacity: 0.7;
+        opacity: 0.8;
+      }
+
+      &:hover {
+        color: var(--interaction-text);
+        background-color: var(--interaction-bg-subtle);
       }
     }
 
     &.active a.nav-link {
       color: var(--sidebar-active-color);
+      background-color: var(--interaction-bg);
+
+      i {
+        color: var(--interaction-text);
+        opacity: 1;
+      }
     }
 
     &:not(:first-child) {
       margin-top: 1px;
     }
   }
+
+  /* 하단 버튼 영역 (화면 모드, GitHub, RSS) */
+  .sidebar-bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-bottom: 0;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--sidebar-border-color);
+
+    > a,
+    #mode-toggle {
+      border: 1px solid var(--sidebar-border-color);
+      box-shadow: none !important;
+      background-color: transparent;
+      color: var(--sidebar-btn-color);
+      margin-bottom: 0;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+      &:is(:hover, :focus-visible, [aria-expanded='true']) {
+        color: var(--interaction-text) !important;
+        background-color: var(--interaction-bg);
+        border-color: var(--interaction-border);
+      }
+    }
+
+    > a {
+      border-radius: 6px;
+    }
+
+    #mode-toggle {
+      width: auto;
+      min-height: 1.75rem;
+      height: auto;
+      padding: 0.25rem 0.625rem;
+      gap: 0.375rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-size: 0.8125rem;
+
+      &::after {
+        content: '화면 모드';
+      }
+
+      + .dropdown-menu {
+        border-radius: 8px !important;
+
+        .dropdown-item {
+          border-radius: 6px;
+          color: var(--text-color);
+          transition: color 0.15s ease, background-color 0.15s ease;
+
+          > i {
+            color: inherit;
+          }
+
+          &:is(:hover, :focus-visible) {
+            color: var(--interaction-text);
+            background-color: var(--interaction-bg-subtle);
+          }
+
+          &.active {
+            color: var(--heading-color);
+            background-color: var(--interaction-bg);
+
+            &::after,
+            > i {
+              color: var(--interaction-text);
+            }
+          }
+        }
+      }
+    }
+
+    .icon-border {
+      background-color: var(--sidebar-border-color);
+      margin-bottom: 0;
+    }
+  }
 }
 
-/* 4. 가운데 글 목록: 카드 대신 이슈 목록 같은 행 */
+/* 4. 상단 바 */
+#topbar-wrapper {
+  border-bottom: 1px solid var(--main-border-color);
+  backdrop-filter: blur(12px);
+}
+
+#search {
+  border-radius: 6px;
+
+  /* 바로 전환 버튼이 오른쪽 끝에 오도록 검색창을 오른쪽으로 붙인다 */
+  @media (min-width: 992px) {
+    margin-left: auto !important;
+  }
+
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &.input-focus {
+    border-color: var(--interaction-border);
+    box-shadow: 0 0 0 3px var(--interaction-bg);
+  }
+}
+
+/* 화면 모드 바로 전환 버튼 (assets/js/theme-switch.js가 만든다) */
+#topbar-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.75rem;
+  padding: 0;
+  border: 1px solid var(--btn-border-color);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted-color);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &:focus-visible {
+    color: var(--interaction-text);
+    background-color: var(--interaction-bg);
+    border-color: var(--interaction-border);
+  }
+
+  /* 터치 화면에서 누른 뒤 강조가 남지 않도록 마우스가 있을 때만 호버 적용 */
+  @media (hover: hover) {
+    &:hover {
+      color: var(--interaction-text);
+      background-color: var(--interaction-bg);
+      border-color: var(--interaction-border);
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    margin-left: 0.25rem;
+    margin-right: 0.5rem;
+  }
+
+  i {
+    display: none;
+  }
+}
+
+:root[data-bs-theme='dark'] #topbar-mode-switch .to-light,
+:root[data-bs-theme='light'] #topbar-mode-switch .to-dark {
+  display: inline-block;
+}
+
+/* 모바일에서 검색창을 펼쳤을 때는 숨긴다 */
+#search-cancel.d-block + #topbar-mode-switch {
+  display: none;
+}
+
+/* 5. 가운데 글 목록 */
 #post-list {
   border-top: 1px solid var(--main-border-color);
 
@@ -257,8 +499,12 @@ h1, h2, h3, h4,
       border-radius: 0;
       transition: background-color 0.15s ease;
 
-      &:hover {
-        background-color: var(--card-hover-bg);
+      &:is(:hover, :focus-visible) {
+        background-color: var(--interaction-bg-subtle);
+
+        .card-title {
+          color: var(--interaction-text) !important;
+        }
       }
     }
 
@@ -268,6 +514,7 @@ h1, h2, h3, h4,
 
     .card-title {
       font-size: 1rem;
+      transition: color 0.15s ease;
     }
 
     .card-text.content p {
@@ -280,7 +527,7 @@ h1, h2, h3, h4,
   }
 }
 
-/* 5. 오른쪽 패널: 최근 업데이트, 인기 태그 */
+/* 6. 오른쪽 패널 */
 #panel-wrapper {
   .panel-heading {
     font-size: 0.75rem;
@@ -307,117 +554,261 @@ h1, h2, h3, h4,
   }
 }
 
-/* 6. 태그: 작은 칩 형태 */
-.post-tag {
+/* 7. 태그 칩 (오른쪽 패널, 글 하단, 태그 페이지) */
+.post-tag,
+.tag {
   border: 1px solid var(--tag-border) !important;
   border-radius: 9999px !important;
   background: transparent !important;
+  box-shadow: none !important;
   color: var(--text-muted-color) !important;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease !important;
+
+  &:is(:hover, :focus-visible) {
+    color: var(--interaction-text) !important;
+    background: var(--interaction-bg) !important;
+    border-color: var(--interaction-border) !important;
+  }
+}
+
+.post-tag {
   font-size: 0.75rem !important;
   padding: 0.125rem 0.625rem !important;
 }
 
-/* 7. 상단 바와 검색창 */
-#topbar-wrapper {
-  border-bottom: 1px solid var(--main-border-color);
-  backdrop-filter: blur(12px);
+.tag {
+  padding: 0.25rem 0.75rem;
+
+  span {
+    color: inherit;
+  }
 }
 
-/* 8. 코드 블록 */
-div[class^='language-'],
-.highlight {
-  border: 1px solid var(--language-border-color);
-  border-radius: 8px;
-}
+/* 8. 버튼 */
 
-/* 링크와 탐색 요소의 호버 및 키보드 포커스 */
-a[href]:focus-visible,
-button:enabled:focus-visible {
-  outline: 2px solid var(--interaction-focus);
-  outline-offset: 3px;
-}
-
-#access-lastmod a[href]:is(:hover, :focus-visible),
-#main-wrapper a[href]:is(:hover, :focus-visible):not(.btn, .post-tag, .tag, .post-preview, .page-link) {
-  color: var(--interaction-text) !important;
-  border-bottom-color: currentColor;
-}
-
-#post-list .post-preview:is(:hover, :focus-visible) .card-title {
-  color: var(--interaction-text);
-}
-
-#sidebar ul li.nav-item a.nav-link:is(:hover, :focus-visible) {
-  color: var(--interaction-text);
-  background-color: var(--interaction-bg);
-}
-
-#panel-wrapper .post-tag:is(:hover, :focus-visible),
-#main-wrapper :is(.post-tag, .tag):is(:hover, :focus-visible) {
-  color: var(--interaction-text) !important;
-  background: var(--interaction-bg) !important;
-  border-color: var(--interaction-border) !important;
-}
-
-.post-navigation a.btn.btn-outline-primary {
+/* Bootstrap 외곽선 버튼 (이전 글, 다음 글 등) */
+.btn-outline-primary {
+  --bs-btn-color: var(--link-color);
+  --bs-btn-border-color: var(--btn-border-color);
   --bs-btn-hover-color: var(--interaction-text);
   --bs-btn-hover-bg: var(--interaction-bg);
   --bs-btn-hover-border-color: var(--interaction-border);
   --bs-btn-active-color: var(--interaction-text);
   --bs-btn-active-bg: var(--interaction-bg);
   --bs-btn-active-border-color: var(--interaction-border);
+  --bs-btn-focus-shadow-rgb: 0, 0, 0;
+  --bs-btn-disabled-color: var(--text-muted-color);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--btn-border-color);
+}
 
-  &:focus-visible {
-    outline: 2px solid var(--interaction-focus);
-    outline-offset: 3px;
+.btn.btn-outline-primary:not(.disabled):hover {
+  border-color: var(--interaction-border) !important;
+}
+
+.post-navigation .btn {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &:not(.disabled):is(:hover, :focus-visible) {
+    color: var(--interaction-text) !important;
+
+    &::before {
+      color: var(--interaction-text);
+    }
+  }
+
+  &.disabled {
+    color: var(--text-muted-color) !important;
+    opacity: 0.6;
+  }
+}
+
+/* 페이지 번호 */
+.pagination .page-item {
+  .page-link {
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  &.active .page-link {
+    color: var(--heading-color);
+    background-color: var(--interaction-bg);
+  }
+
+  &:not(.active):not(.disabled) .page-link:hover {
+    color: var(--interaction-text);
+    background-color: var(--interaction-bg-subtle);
     box-shadow: none;
   }
 
-  &:is(:hover, :focus-visible)::before {
+  &.disabled .page-link {
+    color: var(--text-muted-color);
+    opacity: 0.5;
+  }
+}
+
+/* 코드 복사 버튼, 목차 버튼, 맨 위로 버튼 */
+.code-header button:not([timeout]):hover i {
+  color: var(--interaction-text) !important;
+}
+
+.code-header button:not([timeout]):hover,
+#toc-solo-trigger:hover,
+#back-to-top:hover {
+  color: var(--interaction-text) !important;
+  background-color: var(--interaction-bg) !important;
+}
+
+#back-to-top {
+  border-radius: 8px;
+}
+
+/* 공유 아이콘 */
+.share-wrapper .share-icons > *:hover i {
+  color: var(--interaction-text) !important;
+}
+
+/* 9. 글자 링크: 테마의 주황색 호버(#d2603a)를 메인 컬러로 교체 */
+#page-category a:is(:hover, :focus-visible),
+#page-tag a:is(:hover, :focus-visible),
+#access-lastmod a:is(:hover, :focus-visible),
+.post-tail-wrapper .license-wrapper > a:is(:hover, :focus-visible),
+.post-edit > a:is(:hover, :focus-visible),
+#search-results a:is(:hover, :focus-visible),
+footer a:is(:hover, :focus-visible),
+#topbar #breadcrumb a:is(:hover, :focus-visible),
+.post-meta a:not([class]):is(:hover, :focus-visible),
+.content a:not(.img-link):is(:hover, :focus-visible),
+#archives a:is(:hover, :focus-visible),
+.categories a:is(:hover, :focus-visible) {
+  color: var(--interaction-text) !important;
+  border-bottom-color: var(--interaction-text);
+}
+
+#archives a:hover {
+  border-bottom: none;
+}
+
+/* 목록형 링크는 평소에는 글자색, 마우스를 올리면 메인 컬러 */
+#topbar #breadcrumb a,
+#archives a,
+.categories .card-header a,
+.categories .list-group-item a,
+.post-navigation .btn:not(.disabled),
+#toc-wrapper .toc-link,
+#toc-popup .toc-link {
+  color: var(--text-color) !important;
+  transition: color 0.15s ease;
+}
+
+#topbar #breadcrumb a {
+  color: var(--text-muted-color) !important;
+}
+
+#toc-wrapper .toc-link,
+#toc-popup .toc-link {
+  color: var(--text-muted-color) !important;
+}
+
+#topbar #breadcrumb a:is(:hover, :focus-visible),
+#archives a:is(:hover, :focus-visible),
+.categories .card-header a:is(:hover, :focus-visible),
+.categories .list-group-item a:is(:hover, :focus-visible),
+#toc-wrapper .toc-link:is(:hover, :focus-visible),
+#toc-popup .toc-link:is(:hover, :focus-visible),
+#toc-wrapper .is-active-link,
+#toc-popup .is-active-link {
+  color: var(--interaction-text) !important;
+}
+
+/* 10. 글 본문 */
+.highlight,
+.highlight .w {
+  background-color: var(--highlight-bg-color) !important;
+}
+
+div[class^='language-'],
+figure.highlight {
+  border: 1px solid var(--language-border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.code-header {
+  border-bottom: 1px solid var(--language-border-color);
+}
+
+blockquote {
+  border-left-color: var(--interaction-border) !important;
+}
+
+[class^='prompt-'] {
+  border-radius: 8px !important;
+}
+
+/* 표 머리 아래의 밝은 회색 2px 선(테마 고정값)을 테두리 색으로 교체 */
+.table-wrapper > table thead {
+  border-bottom: 1px solid var(--main-border-color) !important;
+}
+
+#related-posts .card {
+  border: 1px solid var(--main-border-color);
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--interaction-bg-subtle);
+    border-color: var(--interaction-border);
+
+    h4 {
+      color: var(--interaction-text) !important;
+    }
+  }
+}
+
+/* 11. 카테고리, 아카이브 페이지 */
+.categories.card {
+  border: 1px solid var(--main-border-color);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.category-trigger {
+  color: var(--text-muted-color) !important;
+
+  &:hover i {
     color: var(--interaction-text);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #post-list .post-preview,
-  #panel-wrapper .post-tag,
-  .post-navigation .btn,
-  .post-navigation .btn::before {
-    transition: none;
-  }
+#archives li:nth-child(odd) {
+  background-image: none !important;
+  background-color: var(--interaction-bg-subtle);
+  border-radius: 6px;
 }
 
-/* 사이드바에서 화면 모드 메뉴를 쉽게 찾을 수 있게 한다. */
-#sidebar .sidebar-bottom {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  margin-bottom: 0;
-  padding-top: 0.75rem;
-  padding-bottom: 0.5rem;
-  background: var(--sidebar-bg);
-  border-top: 1px solid var(--sidebar-border-color);
+/* 12. 키보드 포커스와 동작 줄이기 설정 */
+a[href]:focus-visible,
+button:enabled:focus-visible,
+.nav-link:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid var(--interaction-focus);
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
 
-  #mode-toggle {
-    width: auto;
-    min-height: 2rem;
-    height: auto;
-    padding: 0.25rem 0.625rem;
-    gap: 0.375rem;
-    border: 1px solid var(--sidebar-border-color);
-    border-radius: 6px;
-    box-shadow: none;
-    white-space: nowrap;
-    font-size: 0.8125rem;
+/* 검색창은 바깥 상자가 포커스를 표시하므로 입력칸 윤곽선은 생략 */
+#search-input:focus-visible {
+  outline: none;
+}
 
-    &::after {
-      content: '화면 모드';
-    }
-
-    &:is(:hover, :focus-visible, [aria-expanded='true']) {
-      color: var(--interaction-text);
-      background: var(--interaction-bg);
-      border-color: var(--interaction-border);
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
