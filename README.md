@@ -20,7 +20,7 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 - [블로그 글 작성 규칙](guides/chirpy-writing-guide.md)
 - [블로그 초안과 분석 노트북](_drafts/)
 - [GitHub 저장소 등록 및 문서 작성 지침](guides/github-repository-workflow.md)
-- [Chirpy 공식 데모](https://chirpy.cotes.page/)는 이 블로그의 디자인 레퍼런스입니다. 왼쪽 프로필과 메뉴, 가운데 글 목록, 오른쪽 최근 업데이트와 인기 태그 구성을 참고했습니다.
+- [Chirpy 공식 데모](https://chirpy.cotes.page/)는 이 블로그의 디자인 레퍼런스입니다. 왼쪽 프로필과 메뉴, 가운데 글 목록, 오른쪽 최근 게시물와 자주 쓴 태그 구성을 참고했습니다.
 - [Chirpy 테마 저장소](https://github.com/cotes2020/jekyll-theme-chirpy)
 
 ## 블로그 메뉴
@@ -44,6 +44,6 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 - [화면 모드 전환 스크립트](assets/js/theme-switch.js)에서 검색창 오른쪽의 전환 버튼을 만든다.
 - [글꼴과 스크립트 설정](_includes/metadata-hook.html)에서 Pretendard Variable, 다크 모드 기본값, 화면 모드 전환 스크립트를 불러온다.
 - [섹션 글 목록](_includes/section-list.html)에서 DA, DE, DS, AI 탭의 글 목록을 홈 목록과 같은 모양으로 그린다.
-- 글 페이지의 오른쪽 패널에는 목차만 둔다. 최근 업데이트와 인기 태그는 목록 페이지에서만 보인다.
+- 글 페이지의 오른쪽 패널에는 목차만 둔다. 최근 게시물와 자주 쓴 태그는 목록 페이지에서만 보인다.
 - [문구 설정](_data/locales/ko-KR.yml)에서 푸터와 글 하단 라이선스 문구를 영어로 바꾼다. 적지 않은 문구는 테마의 한국어 문구를 쓴다.
 - [아이콘 설정](_sass/site-icons.scss)에서 테마의 Font Awesome 아이콘 클래스를 [Lucide 아이콘](assets/icons/lucide/)과 [브랜드 로고](assets/icons/brands/)로 바꿔 그린다. Lucide는 ISC 라이선스, 브랜드 로고는 Simple Icons(CC0)를 쓴다.

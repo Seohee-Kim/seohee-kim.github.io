@@ -506,8 +506,8 @@ kbd,
 /* 6. 오른쪽 패널 */
 #panel-wrapper {
   .panel-heading {
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: 0.875rem;
+    font-weight: 600;
     text-transform: none;
     color: var(--text-muted-color);
   }
@@ -530,7 +530,7 @@ kbd,
   }
 }
 
-/* 글 페이지: 오른쪽 패널에는 목차만 둔다 (최근 업데이트, 인기 태그는 목록 페이지에서만 보인다) */
+/* 글 페이지: 오른쪽 패널에는 목차만 둔다 (최근 게시물, 자주 쓴 태그는 목록 페이지에서만 보인다) */
 main:has(article[data-toc]) + #panel-wrapper .access {
   display: none;
 }
@@ -799,4 +799,50 @@ button:enabled:focus-visible,
 #main-wrapper main,
 #main-wrapper #panel-wrapper {
   padding-top: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+/* 탐색, 본문, 보조 정보의 글자 크기 */
+#sidebar ul li.nav-item a.nav-link span {
+  font-size: inherit;
+}
+
+#topbar #breadcrumb,
+#topbar #search-input,
+#topbar #search-input::placeholder,
+#topbar #search-cancel,
+#panel-wrapper #access-lastmod a,
+#panel-wrapper #toc-wrapper .toc-link,
+main article header .post-meta {
+  font-size: 0.8125rem;
+}
+
+#topbar #search-input::placeholder {
+  color: var(--text-muted-color);
+  font-weight: 400;
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  #topbar #search-input:focus {
+    font-size: 1rem;
+  }
+}
+
+main > article {
+  > header h1,
+  > h1 {
+    font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  > .content {
+    font-size: 1rem;
+    line-height: 1.8;
+
+    > h2 { font-size: 1.375rem; }
+    > h3 { font-size: 1.125rem; }
+    > h4 { font-size: 1rem; }
+  }
 }

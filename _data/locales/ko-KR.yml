@@ -10,3 +10,8 @@ copyright:
   verbose: >-
     Except where otherwise noted, the blog posts on this site are licensed
     under the Creative Commons Attribution 4.0 International (CC BY 4.0) License by the author.
+
+panel:
+  lastmod: 최근 게시물
+  trending_tags: 자주 쓴 태그
+  toc: 바로가기
