@@ -21,3 +21,14 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 - [GitHub 저장소 등록 및 문서 작성 지침](guides/github-repository-workflow.md)
 - [Chirpy 공식 데모](https://chirpy.cotes.page/)는 이 블로그의 디자인 레퍼런스입니다. 왼쪽 프로필과 메뉴, 가운데 글 목록, 오른쪽 최근 업데이트와 인기 태그 구성을 참고했습니다.
 - [Chirpy 테마 저장소](https://github.com/cotes2020/jekyll-theme-chirpy)
+
+## 블로그 메뉴
+
+Home → DA → DE → DS → AI → Tags → Archives → About
+
+글의 YAML 헤더에서 `section`으로 분야를 지정한다.
+
+- `DA` 데이터 아키텍처와 데이터 분석
+- `DE` 데이터 엔지니어링
+- `DS` 통계 모형, 예측, 머신러닝
+- `AI` 생성형 AI와 에이전트 활용
