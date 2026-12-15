@@ -32,3 +32,8 @@ Home → DA → DE → DS → AI → Tags → Archives → About
 - `DE` 데이터 엔지니어링
 - `DS` 통계 모형, 예측, 머신러닝
 - `AI` 생성형 AI와 에이전트 활용
+
+## 디자인
+
+- [테마 스타일](assets/css/jekyll-theme-chirpy.scss)에서 Chirpy의 밝은 모드와 어두운 모드 색상, 글꼴, 카드와 사이드바 스타일을 설정한다.
+- [글꼴 설정](_includes/metadata-hook.html)에서 Pretendard Variable을 불러온다.
