@@ -37,5 +37,7 @@ Home → DA → DE → DS → AI → Tags → Archives → About
 
 - [테마 스타일](assets/css/jekyll-theme-chirpy.scss)에서 Chirpy의 밝은 모드와 어두운 모드 색상, 글꼴, 카드와 사이드바 스타일을 설정한다.
 - 링크, 태그, 버튼, 메뉴의 호버와 포커스는 모두 메인 컬러 한 가지로 표시한다.
-- [화면 모드 전환 스크립트](assets/js/theme-switch.js)에서 상단 바의 라이트 모드와 다크 모드 전환 버튼을 만든다.
-- [글꼴과 스크립트 설정](_includes/metadata-hook.html)에서 Pretendard Variable과 화면 모드 전환 스크립트를 불러온다.
+- 기본 화면은 다크 모드다. 화면 모드는 검색창 오른쪽 버튼에서만 바꾼다.
+- [화면 모드 전환 스크립트](assets/js/theme-switch.js)에서 검색창 오른쪽의 전환 버튼을 만든다.
+- [글꼴과 스크립트 설정](_includes/metadata-hook.html)에서 Pretendard Variable, 다크 모드 기본값, 화면 모드 전환 스크립트를 불러온다.
+- [아이콘 설정](_sass/site-icons.scss)에서 테마의 Font Awesome 아이콘 클래스를 [Lucide 아이콘](assets/icons/lucide/)과 [브랜드 로고](assets/icons/brands/)로 바꿔 그린다. Lucide는 ISC 라이선스, 브랜드 로고는 Simple Icons(CC0)를 쓴다.

@@ -1,0 +1,145 @@
+/*
+ * 사이트 아이콘 (Lucide 선 아이콘 + Simple Icons 브랜드 로고)
+ *
+ * Chirpy 템플릿과 스크립트는 Font Awesome 클래스(fas fa-home 등)를 그대로 출력한다.
+ * 이 파일은 그 클래스 이름을 아래 표에 따라 assets/icons/의 SVG 파일로 바꿔 그린다.
+ * 템플릿을 덮어쓰지 않으므로 테마를 업데이트해도 아이콘 지정이 유지된다.
+ *
+ * 새 아이콘 추가 방법
+ * 1. https://lucide.dev 에서 SVG를 받아 assets/icons/lucide/에 넣는다. (stroke-width는 1.75로 맞춘다.)
+ * 2. $lucide-icons 표에 'Font Awesome 클래스 이름': '파일 이름' 한 줄을 추가한다.
+ * 3. 브랜드 로고는 https://simpleicons.org 에서 받아 assets/icons/brands/와 $brand-icons 표에 추가한다.
+ */
+
+$icon-root: '/assets/icons/' !default;
+
+/* Font Awesome 클래스 이름 (fa- 뒤) : Lucide 파일 이름 */
+$lucide-icons: (
+  /* 사이드바 메뉴 (_tabs/*.md의 icon 값) */
+  'home': 'house',
+  'chart-bar': 'chart-column',
+  'server': 'server',
+  'flask': 'flask-conical',
+  'robot': 'bot',
+  'tags': 'tags',
+  'archive': 'archive',
+  'info-circle': 'info',
+
+  /* 상단 바 */
+  'search': 'search',
+  'bars': 'menu',
+  'sun': 'sun',
+  'moon': 'moon',
+
+  /* 연락처, 공유 */
+  'rss': 'rss',
+  'envelope': 'mail',
+  'link': 'link',
+
+  /* 글 정보, 목록 */
+  'calendar': 'calendar',
+  'folder': 'folder',
+  'folder-open': 'folder-open',
+  'tag': 'tag',
+  'hashtag': 'hash',
+  'thumbtack': 'pin',
+  'list-ul': 'list',
+  'angle-right': 'chevron-right',
+  'angle-left': 'chevron-left',
+  'angle-up': 'chevron-up',
+  'angle-down': 'chevron-down',
+
+  /* 코드 블록, 체크리스트, 로딩 */
+  'code': 'code',
+  'file-code': 'file-code',
+  'clipboard': 'clipboard',
+  'check': 'check',
+  'check-circle': 'circle-check',
+  'circle': 'circle',
+  'spinner': 'loader'
+);
+
+/* Font Awesome 클래스 이름 (fa- 뒤) : 브랜드 파일 이름 */
+$brand-icons: (
+  'github': 'github',
+  'x-twitter': 'x',
+  'square-x-twitter': 'x',
+  'facebook': 'facebook',
+  'facebook-square': 'facebook',
+  'telegram': 'telegram'
+);
+
+/* 알림 박스 종류 : Lucide 파일 이름 */
+$prompt-icons: (
+  'tip': 'lightbulb',
+  'info': 'info',
+  'warning': 'circle-alert',
+  'danger': 'triangle-alert'
+);
+
+@mixin icon-shape($url) {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: url($url) center / contain no-repeat;
+  mask: url($url) center / contain no-repeat;
+
+  &::before {
+    content: none !important;
+  }
+
+  &.fa-fw {
+    width: 1.25em;
+  }
+}
+
+@each $fa, $file in $lucide-icons {
+  i.fa-#{$fa} {
+    @include icon-shape('#{$icon-root}lucide/#{$file}.svg');
+  }
+}
+
+/* 브랜드 로고는 면으로 된 도형이라 선 아이콘과 크기를 맞추려고 조금 줄인다 */
+@each $fa, $file in $brand-icons {
+  i.fa-#{$fa} {
+    @include icon-shape('#{$icon-root}brands/#{$file}.svg');
+
+    -webkit-mask-size: 85%;
+    mask-size: 85%;
+  }
+}
+
+/* 알림 박스 아이콘 (테마는 ::before에 Font Awesome 글꼴 문자를 넣는다) */
+@each $type, $file in $prompt-icons {
+  blockquote.prompt-#{$type}::before {
+    content: '' !important;
+    font: inherit !important;
+    transform: none !important;
+    left: 1rem !important;
+    width: 1.125rem !important;
+    height: 1.125rem;
+    margin-top: 0.2rem !important;
+    background-color: var(--prompt-#{$type}-icon-color);
+    -webkit-mask: url('#{$icon-root}lucide/#{$file}.svg') center / contain no-repeat;
+    mask: url('#{$icon-root}lucide/#{$file}.svg') center / contain no-repeat;
+  }
+}
+
+/* 코드 블록 머리의 언어, 파일 아이콘과 글자 사이 간격 */
+.code-header span > i[class*='fa-'] {
+  width: 1em !important;
+  margin-right: 0.5rem;
+}
+
+/* 로딩 아이콘 회전 */
+i.fa-spinner.fa-spin {
+  animation: site-icon-spin 1s linear infinite;
+}
+
+@keyframes site-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
