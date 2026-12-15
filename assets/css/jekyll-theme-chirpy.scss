@@ -795,10 +795,54 @@ button:enabled:focus-visible,
 }
 
 
-/* 상단 바와 첫 콘텐츠 사이의 간격 */
-#main-wrapper main,
-#main-wrapper #panel-wrapper {
-  padding-top: clamp(0.75rem, 1.5vw, 1.5rem);
+/* 페이지 제목과 분야 설명 */
+#main-wrapper main > article > h1.dynamic-title:has(+ .content > p:first-child > strong:only-child) {
+  margin-bottom: 0;
+
+  + .content {
+    margin-top: 0.25rem;
+
+    > #post-list { margin-top: 1.5rem; }
+  }
+}
+
+/* 사이드바가 보이는 화면의 공통 기준선 */
+@media (min-width: 850px) {
+  :root {
+    --layout-bar-height: 4rem;
+    --layout-content-gap: 2rem;
+    --layout-footer-height: 3.75rem;
+  }
+
+  #topbar-wrapper { height: var(--layout-bar-height); }
+
+  #sidebar .profile-wrapper {
+    margin-top: calc(var(--layout-bar-height) + var(--layout-content-gap));
+  }
+
+  #main-wrapper main,
+  #main-wrapper #panel-wrapper {
+    padding-top: var(--layout-content-gap);
+  }
+
+  #main-wrapper main > #post-list,
+  #main-wrapper main > article > h1,
+  #main-wrapper main > article > header > h1,
+  #panel-wrapper > .access,
+  #panel-wrapper > #toc-wrapper {
+    margin-top: 0 !important;
+  }
+
+  #sidebar .sidebar-bottom,
+  #main-wrapper footer {
+    box-sizing: border-box;
+    height: auto;
+    min-height: var(--layout-footer-height);
+    padding-block: 0.5rem !important;
+    flex-shrink: 0;
+  }
+
+  #main-wrapper footer p { margin-block: 0; }
 }
 
 /* 탐색, 본문, 보조 정보의 글자 크기 */
