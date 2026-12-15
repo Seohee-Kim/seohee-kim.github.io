@@ -25,7 +25,7 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 
 ## 블로그 메뉴
 
-Home → DA → DE → DS → AI → Tags → Archives → About
+홈 아래에 DA, DE, DS, AI를 둔다. 태그와 정보는 독립 메뉴로 표시한다.
 
 글의 YAML 헤더에서 `section`으로 분야를 지정한다.
 
@@ -36,6 +36,8 @@ Home → DA → DE → DS → AI → Tags → Archives → About
 
 ## 디자인
 
+- [상단 경로](_includes/topbar.html)는 메뉴 계층을 표시한다.
+- [파비콘](_includes/favicons.html)은 GitHub 프로필 사진을 사용한다.
 - [테마 스타일](assets/css/jekyll-theme-chirpy.scss)에서 Chirpy의 밝은 모드와 어두운 모드 색상, 글꼴, 카드와 사이드바 스타일을 설정한다.
 - 링크, 태그, 버튼, 메뉴의 호버와 포커스는 모두 메인 컬러 한 가지로 표시한다.
 - 기본 화면은 다크 모드다. 화면 모드는 검색창 오른쪽 버튼에서만 바꾼다.
