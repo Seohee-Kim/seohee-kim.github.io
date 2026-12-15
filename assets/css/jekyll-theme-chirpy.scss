@@ -480,6 +480,19 @@ kbd,
   }
 }
 
+/* 섹션 탭(DA, DE, DS, AI)의 글 목록: 본문 영역 안에 있어도 홈 목록과 똑같이 보이게 한다 */
+.content > #post-list {
+  /* 페이지 레이아웃의 좌우 여백(px-1)을 상쇄해 홈 목록과 같은 위치에 맞춘다 */
+  margin-left: -0.25rem;
+  margin-right: -0.25rem;
+  font-size: 1rem;
+
+  /* 본문 링크 밑줄이 행 전체에 그어지지 않게 한다 */
+  a.post-preview {
+    border-bottom: 0 !important;
+  }
+}
+
 /* 6. 오른쪽 패널 */
 #panel-wrapper {
   .panel-heading {
@@ -504,6 +517,30 @@ kbd,
   #access-lastmod li {
     font-size: 0.8125rem;
     padding: 0.125rem 0;
+  }
+}
+
+/* 글 페이지: 목차를 최근 업데이트, 인기 태그보다 위에 둔다 (목차는 박스 없이) */
+@media (min-width: 1200px) {
+  #panel-wrapper:has(#toc-wrapper) {
+    display: flex;
+    flex-direction: column;
+
+    #toc-wrapper {
+      order: -1;
+      z-index: 2;
+      margin-top: 2rem;
+      background: var(--main-bg);
+    }
+
+    /* 목차가 아래에 있을 때 쓰던 위쪽 가림막이라 필요 없다 */
+    .toc-border-cover {
+      display: none;
+    }
+
+    .access {
+      margin-top: 1rem;
+    }
   }
 }
 
