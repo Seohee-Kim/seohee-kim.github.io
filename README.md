@@ -17,6 +17,7 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 
 ## 문서
 
+- [블로그 글 작성 규칙](guides/chirpy-writing-guide.md)
 - [블로그 초안과 분석 노트북](_drafts/)
 - [GitHub 저장소 등록 및 문서 작성 지침](guides/github-repository-workflow.md)
 - [Chirpy 공식 데모](https://chirpy.cotes.page/)는 이 블로그의 디자인 레퍼런스입니다. 왼쪽 프로필과 메뉴, 가운데 글 목록, 오른쪽 최근 업데이트와 인기 태그 구성을 참고했습니다.
