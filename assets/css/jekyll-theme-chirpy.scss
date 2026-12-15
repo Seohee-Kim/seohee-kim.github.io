@@ -61,6 +61,10 @@ $light-accent: #5e6ad2;
   --blockquote-border-color: #{$border};
   --blockquote-text-color: #{$muted};
   --link-color: #{$link};
+  --interaction-text: #{$link};
+  --interaction-bg: #{rgba($accent, 0.12)};
+  --interaction-border: #{rgba($accent, 0.55)};
+  --interaction-focus: #{$link};
   --link-underline-color: #{rgba($link, 0.4)};
   --button-bg: #{$surface};
   --btn-border-color: #{$border};
@@ -94,11 +98,11 @@ $light-accent: #5e6ad2;
 
   --post-list-text-color: #{$text};
   --btn-patinator-text-color: #{$text};
-  --btn-paginator-hover-color: #{$hover};
+  --btn-paginator-hover-color: var(--interaction-bg);
 
   --toc-highlight: #{$link};
   --toc-popup-border-color: #{$border};
-  --tag-hover: #{rgba($accent, 0.16)};
+  --tag-hover: var(--interaction-bg);
   --tag-border: #{$border};
   --tag-shadow: transparent;
   --dash-color: #{$border};
@@ -108,7 +112,7 @@ $light-accent: #5e6ad2;
   --tb-border-color: #{$border};
   --footnote-target-bg: #{rgba($accent, 0.24)};
   --btn-share-color: #{$muted};
-  --btn-share-hover-color: #{$heading};
+  --btn-share-hover-color: var(--interaction-text);
   --card-bg: #{$surface};
   --card-hover-bg: #{$hover};
   --card-shadow: none;
@@ -311,12 +315,6 @@ h1, h2, h3, h4,
   color: var(--text-muted-color) !important;
   font-size: 0.75rem !important;
   padding: 0.125rem 0.625rem !important;
-
-  &:hover {
-    background: var(--tag-hover) !important;
-    border-color: var(--input-focus-border-color) !important;
-    color: var(--heading-color) !important;
-  }
 }
 
 /* 7. 상단 바와 검색창 */
@@ -330,4 +328,61 @@ div[class^='language-'],
 .highlight {
   border: 1px solid var(--language-border-color);
   border-radius: 8px;
+}
+
+/* 링크와 탐색 요소의 호버 및 키보드 포커스 */
+a[href]:focus-visible,
+button:enabled:focus-visible {
+  outline: 2px solid var(--interaction-focus);
+  outline-offset: 3px;
+}
+
+#access-lastmod a[href]:is(:hover, :focus-visible),
+#main-wrapper a[href]:is(:hover, :focus-visible):not(.btn, .post-tag, .tag, .post-preview, .page-link) {
+  color: var(--interaction-text) !important;
+  border-bottom-color: currentColor;
+}
+
+#post-list .post-preview:is(:hover, :focus-visible) .card-title {
+  color: var(--interaction-text);
+}
+
+#sidebar ul li.nav-item a.nav-link:is(:hover, :focus-visible) {
+  color: var(--interaction-text);
+  background-color: var(--interaction-bg);
+}
+
+#panel-wrapper .post-tag:is(:hover, :focus-visible),
+#main-wrapper :is(.post-tag, .tag):is(:hover, :focus-visible) {
+  color: var(--interaction-text) !important;
+  background: var(--interaction-bg) !important;
+  border-color: var(--interaction-border) !important;
+}
+
+.post-navigation a.btn.btn-outline-primary {
+  --bs-btn-hover-color: var(--interaction-text);
+  --bs-btn-hover-bg: var(--interaction-bg);
+  --bs-btn-hover-border-color: var(--interaction-border);
+  --bs-btn-active-color: var(--interaction-text);
+  --bs-btn-active-bg: var(--interaction-bg);
+  --bs-btn-active-border-color: var(--interaction-border);
+
+  &:focus-visible {
+    outline: 2px solid var(--interaction-focus);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+
+  &:is(:hover, :focus-visible)::before {
+    color: var(--interaction-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #post-list .post-preview,
+  #panel-wrapper .post-tag,
+  .post-navigation .btn,
+  .post-navigation .btn::before {
+    transition: none;
+  }
 }
