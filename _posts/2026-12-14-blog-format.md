@@ -2,7 +2,6 @@
 title: "[샘플] 마크다운 요소 미리보기"
 date: 2026-12-14 09:00:00 +0900
 section: DE
-categories: ["문서 작성"]
 tags: ["markdown", "jekyll", "chirpy"]
 description: "제목과 본문부터 표, 코드, 수식, 다이어그램까지 한 화면에서 글의 서식과 간격을 확인한다."
 toc: true
