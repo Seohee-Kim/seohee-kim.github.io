@@ -1,0 +1,117 @@
+---
+layout: page
+---
+
+{%- comment -%}
+  Chirpy 7.6의 tags.html을 대신한다.
+  1. 태그 목록: 글 페이지와 오른쪽 패널의 태그와 같은 칩 모양(같은 크기, 같은 간격)으로 나열한다.
+  2. 자주 쓴 태그: 태그별 글 수를 가로 막대 그래프로 보여준다(많은 순서).
+     제목은 오른쪽 패널과 같은 문구(자주 쓴 태그)를 쓰고, 이 페이지에서는 패널의 같은 상자를 숨긴다.
+     막대를 누르면 그 태그 페이지로 이동하고, 마우스를 올리면 태그 이름과 글 수가 보인다.
+{%- endcomment -%}
+
+{% include lang.html %}
+
+{% assign tags = '' | split: '' %}
+{% for t in site.tags %}
+  {% assign tags = tags | push: t[0] %}
+{% endfor %}
+{% assign sorted_tags = tags | sort_natural %}
+
+<div id="tags" class="post-tags">
+  {% for t in sorted_tags %}
+    <a class="post-tag no-text-decoration" href="{{ t | slugify | url_encode | prepend: '/tags/' | append: '/' | relative_url }}">
+      {{- t -}}
+    </a>
+  {% endfor %}
+</div>
+
+{% if sorted_tags.size > 0 %}
+  <section id="tags-chart" aria-labelledby="tags-chart-heading">
+    <h2 id="tags-chart-heading" class="tags-chart-heading" data-toc-skip>
+      {{- site.data.locales[lang].panel.trending_tags -}}
+    </h2>
+    <div class="tags-chart-plot" role="list"></div>
+    <div class="tags-chart-tooltip" role="tooltip" hidden></div>
+  </section>
+
+  <script type="application/json" id="tags-chart-data">
+    [
+      {%- for t in sorted_tags -%}
+        {
+          "name": {{ t | jsonify }},
+          "count": {{ site.tags[t].size }},
+          "url": {{ t | slugify | url_encode | prepend: '/tags/' | append: '/' | relative_url | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var section = document.getElementById('tags-chart');
+      var plot = section.querySelector('.tags-chart-plot');
+      var tooltip = section.querySelector('.tags-chart-tooltip');
+      var data = JSON.parse(document.getElementById('tags-chart-data').textContent);
+
+      /* 많이 쓴 순서, 같으면 이름 순서 */
+      data.sort(function (a, b) {
+        return b.count - a.count || a.name.localeCompare(b.name);
+      });
+
+      var max = data.reduce(function (m, d) { return Math.max(m, d.count); }, 0);
+
+      data.forEach(function (d) {
+        var row = document.createElement('a');
+        row.className = 'tags-chart-row';
+        row.href = d.url;
+        row.setAttribute('role', 'listitem');
+        row.setAttribute('aria-label', d.name + ' ' + d.count);
+
+        var label = document.createElement('span');
+        label.className = 'tags-chart-label';
+        label.textContent = d.name;
+
+        var track = document.createElement('span');
+        track.className = 'tags-chart-track';
+
+        var bar = document.createElement('span');
+        bar.className = 'tags-chart-bar';
+        bar.style.width = (max ? (d.count / max) * 100 : 0) + '%';
+
+        var value = document.createElement('span');
+        value.className = 'tags-chart-value';
+        value.textContent = d.count;
+
+        track.appendChild(bar);
+        track.appendChild(value);
+        row.appendChild(label);
+        row.appendChild(track);
+        plot.appendChild(row);
+
+        function show(event) {
+          tooltip.textContent = d.name + ' ' + d.count;
+          tooltip.hidden = false;
+          /* 행은 display: contents라 위치가 없으므로 막대 위치를 기준으로,
+             다른 막대를 가리지 않게 마우스 오른쪽 같은 줄에 띄운다 */
+          var box = section.getBoundingClientRect();
+          var barBox = bar.getBoundingClientRect();
+          var x = event.type === 'mousemove' ? event.clientX : barBox.right;
+          tooltip.style.left = (x - box.left + 12) + 'px';
+          tooltip.style.top = (barBox.top - box.top + barBox.height / 2 - tooltip.offsetHeight / 2) + 'px';
+        }
+
+        function hide() {
+          tooltip.hidden = true;
+        }
+
+        row.addEventListener('mousemove', show);
+        row.addEventListener('focus', show);
+        row.addEventListener('mouseleave', hide);
+        row.addEventListener('blur', hide);
+      });
+    })();
+  </script>
+{% endif %}

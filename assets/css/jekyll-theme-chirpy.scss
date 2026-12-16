@@ -939,27 +939,6 @@ main > article > .content > .page-subtitle {
   }
 }
 
-/* 태그 페이지의 태그도 다른 곳(오른쪽 패널, 글 정보)의 태그 칩과 같은 크기 */
-main > article > .content > #tags {
-  gap: 0.375rem;
-
-  > div {
-    margin: 0;
-  }
-
-  .tag {
-    margin: 0 !important;
-    font-size: 0.75rem !important;
-    line-height: 1.5;
-    padding: 0.125rem 0.625rem !important;
-
-    span {
-      margin-left: 0.25rem;
-      font-size: inherit;
-    }
-  }
-}
-
 /* ==========================================================
    홈: 분야 카드
    ========================================================== */
@@ -1111,22 +1090,6 @@ main article header .post-meta {
     color: var(--text-muted-color);
   }
 
-  .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem;
-    margin-top: 0.75rem;
-    line-height: 1;
-
-    > i {
-      margin-right: 0.125rem !important;
-    }
-
-    .post-tag {
-      margin: 0 !important;
-    }
-  }
 }
 
 /* 글 정보 항목 사이의 테마 점(•) 구분자를 빼고 목록 행처럼 간격으로만 나눈다 */
@@ -1225,5 +1188,237 @@ main article header .post-meta span + span::before {
   article p {
     font-size: 0.875rem;
     color: var(--text-muted-color);
+  }
+}
+
+/* ==========================================================
+   글 정보와 태그 칩 공통 규칙
+   - 글 정보 글자와 태그 칩 글자는 같은 크기(13px)
+   - 아이콘과 내용 사이 간격은 모두 0.375rem
+   - 태그 칩은 글 페이지, 오른쪽 패널, 태그 페이지에서 같은 모양
+   ========================================================== */
+
+:root {
+  --meta-font-size: 0.8125rem;
+  --meta-icon-gap: 0.375rem;
+  --meta-item-gap: 1.25rem;
+}
+
+/* 태그 칩: 모든 곳에서 같은 크기와 여백 */
+.post-tag {
+  font-size: var(--meta-font-size) !important;
+  line-height: 1.5 !important;
+  padding: 0.0625rem 0.625rem !important;
+  margin: 0 !important;
+}
+
+/* 글 페이지 글 정보: 항목마다 아이콘 + 값, 같은 간격 */
+main article header .post-meta {
+  font-size: var(--meta-font-size);
+
+  .post-meta-line {
+    column-gap: var(--meta-item-gap);
+
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--meta-icon-gap);
+    }
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--meta-icon-gap);
+    margin-top: 0.75rem;
+  }
+
+  i {
+    margin: 0 !important;
+  }
+}
+
+/* 글 목록 행과 검색 결과의 글 정보도 같은 간격 */
+#post-list .post-meta .me-auto,
+#search-results .post-meta {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--meta-icon-gap);
+
+  i {
+    margin: 0 !important;
+  }
+}
+
+#post-list .post-meta .me-auto > i:not(:first-child) {
+  margin-left: calc(var(--meta-item-gap) - var(--meta-icon-gap)) !important;
+}
+
+#search-results .post-meta > div {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--meta-icon-gap);
+  margin: 0 var(--meta-item-gap) 0 0 !important;
+}
+
+/* 오른쪽 패널의 자주 쓴 태그 */
+#panel-wrapper .access .post-tag {
+  margin: 0 0.375rem 0.375rem 0 !important;
+}
+
+/* ==========================================================
+   빈 상태 문구: 목록 요약 글과 같은 크기, 더 연한 색, 아래 선 없음
+   ========================================================== */
+
+:root {
+  --text-faint-color: color-mix(in srgb, var(--text-muted-color) 65%, var(--main-bg));
+}
+
+#post-list > .card-wrapper:has(> p) {
+  border-bottom: 0 !important;
+}
+
+#post-list > .card-wrapper > p,
+.home-section-card .home-section-empty {
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  color: var(--text-faint-color) !important;
+}
+
+/* ==========================================================
+   홈 분야 카드: 최근 글 3줄 자리를 항상 확보
+   ========================================================== */
+
+.content > .home-sections > .home-section-card .home-section-posts {
+  /* 한 줄 높이(14px x 1.5 + 위아래 0.375rem) x 3 + 영역 위아래 0.375rem */
+  min-height: calc(3 * (0.875rem * 1.5 + 0.75rem) + 0.75rem);
+}
+
+/* ==========================================================
+   태그 페이지: 태그 목록과 자주 쓴 태그 그래프
+   ========================================================== */
+
+main > article > .content > #tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+  gap: 0.375rem;
+}
+
+/* 그래프가 있으므로 이 페이지에서는 오른쪽 패널의 자주 쓴 태그를 숨긴다 */
+main:has(#tags-chart) + #panel-wrapper .access > section:not(#access-lastmod) {
+  display: none;
+}
+
+:root[data-bs-theme='dark'] #tags-chart,
+:root:not([data-bs-theme]) #tags-chart {
+  --chart-bar: #8189fb;
+}
+
+:root[data-bs-theme='light'] #tags-chart {
+  --chart-bar: #5e6ad2;
+}
+
+#tags-chart {
+  position: relative;
+  margin-top: 2.5rem;
+
+  .tags-chart-heading {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--heading-color);
+  }
+
+  .tags-chart-plot {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  .tags-chart-row {
+    display: contents;
+    color: var(--text-color) !important;
+    border-bottom: 0 !important;
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) {
+      .tags-chart-label {
+        color: var(--interaction-text);
+      }
+
+      .tags-chart-bar {
+        background: var(--interaction-text);
+      }
+    }
+  }
+
+  .tags-chart-label {
+    font-size: var(--meta-font-size);
+    line-height: 1.75rem;
+    transition: color 0.15s ease;
+  }
+
+  .tags-chart-track {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  /* 막대: 두께 12px, 끝만 둥글게(4px), 기준선 쪽은 각지게 */
+  .tags-chart-bar {
+    flex: 0 1 auto;
+    height: 0.75rem;
+    min-width: 2px;
+    max-width: calc(100% - 2.5rem);
+    border-radius: 0 4px 4px 0;
+    background: var(--chart-bar);
+    transition: background-color 0.15s ease;
+  }
+
+  .tags-chart-value {
+    flex-shrink: 0;
+    font-size: var(--meta-font-size);
+    color: var(--text-muted-color);
+  }
+
+  .tags-chart-tooltip {
+    position: absolute;
+    z-index: 5;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--main-border-color);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: var(--meta-font-size);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================
+   상단 바와 사이드바 하단 버튼
+   ========================================================== */
+
+/* 검색창과 화면 모드 버튼: 같은 높이(2rem), 같은 세로 위치 */
+#topbar #search {
+  height: 2rem;
+  box-sizing: border-box;
+}
+
+#topbar-mode-switch {
+  height: 2rem !important;
+  width: 2rem !important;
+}
+
+/* 사이드바 하단 GitHub, RSS 버튼 사이 간격을 좁힌다 */
+#sidebar .sidebar-bottom {
+  gap: 0.5rem;
+
+  > a {
+    margin-right: 0 !important;
   }
 }
