@@ -1,0 +1,16 @@
+---
+layout: page
+title: "404"
+subtitle: Page not found
+permalink: /404.html
+---
+
+{%- comment -%}
+  Chirpy 7.6의 assets/404.html을 대신한다.
+  다른 페이지와 같은 머리 구조로 쓰기 위해 기존 제목 "404: Page not found"를
+  제목(404)과 영어 설명(Page not found)으로 나눴다.
+{%- endcomment -%}
+
+{% include lang.html %}
+
+<p>{{ site.data.locales[lang].not_found.statement }}</p>

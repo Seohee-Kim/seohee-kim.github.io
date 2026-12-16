@@ -25,8 +25,8 @@
   title="{{ words }} {{ site.data.locales[include.lang].post.words }}"
 >
   {%- comment -%}
-    Chirpy 7.6의 read-time.html을 복사해 순서만 바꿨다.
-    "6 분읽는 시간" 대신 "읽는 시간 6분"으로 이름표를 앞에, 값을 뒤에 둔다.
+    Chirpy 7.6의 read-time.html을 복사해 바꿨다.
+    값은 "6분"처럼 숫자와 단위를 붙여 쓴다. 글 정보에서는 시계 아이콘 뒤에 값만 둔다(prompt 없음).
   {%- endcomment -%}
   {%- if include.prompt -%}
     {{ read_prompt }}{{ ' ' }}

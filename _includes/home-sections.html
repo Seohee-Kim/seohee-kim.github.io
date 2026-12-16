@@ -1,9 +1,9 @@
 {%- comment -%}
-  홈 첫 화면의 분야 카드.
-  사이드바의 섹션 탭(DA, DE, DS, AI)을 order 순서로 보여주고,
-  각 분야의 발행한 글 수(태그 페이지처럼 숫자만)와 가장 최근 글을 함께 표시한다.
-  문구는 새로 만들지 않고 탭 이름, 탭 설명(subtitle), 글 제목, 기존 빈 상태 문구를 쓴다.
-  카드를 누르면 해당 섹션 탭으로 이동한다.
+  홈의 분야 카드.
+  사이드바의 섹션 탭(DA, DE, DS, AI)을 order 순서로 보여준다.
+  카드 머리: 탭 아이콘, 탭 이름, 발행한 글 수(태그 페이지처럼 숫자만), 탭 설명(subtitle).
+  카드 본문: 그 분야의 최근 글 최대 3개(제목과 날짜). 글이 없으면 기존 빈 상태 문구.
+  문구는 새로 만들지 않고 탭 이름, 탭 설명, 글 제목, 기존 빈 상태 문구를 쓴다.
 {%- endcomment -%}
 
 {% assign section_tabs = site.tabs | where_exp: 'tab', 'tab.subtitle' | sort: 'order' %}
@@ -11,23 +11,29 @@
 <div class="home-sections">
   {% for tab in section_tabs %}
     {% assign section_posts = site.posts | where: 'section', tab.title | where_exp: 'item', 'item.hidden != true' %}
-    {% assign latest = section_posts | first %}
 
-    <a class="home-section-card" href="{{ tab.url | relative_url }}">
-      <span class="home-section-head">
-        <i class="{{ tab.icon }}" aria-hidden="true"></i>
-        <span class="home-section-name">{{ tab.title }}</span>
-        <span class="home-section-count">{{ section_posts.size }}</span>
-      </span>
-      <span class="home-section-desc">{{ tab.subtitle }}</span>
-      <span class="home-section-latest">
-        {% if latest %}
-          <span class="home-section-latest-title">{{ latest.title }}</span>
-          <span class="home-section-latest-date">{{ latest.date | date: '%Y/%m/%d' }}</span>
+    <section class="home-section-card">
+      <a class="home-section-head" href="{{ tab.url | relative_url }}">
+        <span class="home-section-title">
+          <i class="{{ tab.icon }}" aria-hidden="true"></i>
+          <span class="home-section-name">{{ tab.title }}</span>
+          <span class="home-section-count">{{ section_posts.size }}</span>
+        </span>
+        <span class="home-section-desc">{{ tab.subtitle }}</span>
+      </a>
+
+      <div class="home-section-posts">
+        {% if section_posts.size > 0 %}
+          {% for post in section_posts limit: 3 %}
+            <a class="home-section-post" href="{{ post.url | relative_url }}">
+              <span class="home-section-post-title">{{ post.title }}</span>
+              <span class="home-section-post-date">{{ post.date | date: '%Y/%m/%d' }}</span>
+            </a>
+          {% endfor %}
         {% else %}
-          <span class="home-section-empty">아직 발행한 글이 없습니다.</span>
+          <p class="home-section-empty">아직 발행한 글이 없습니다.</p>
         {% endif %}
-      </span>
-    </a>
+      </div>
+    </section>
   {% endfor %}
 </div>

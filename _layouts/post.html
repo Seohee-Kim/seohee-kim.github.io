@@ -20,19 +20,50 @@ script_includes:
       <p class="post-desc fw-light mb-4">{{ page.description }}</p>
     {% endif %}
 
+    {%- comment -%}
+      글 정보는 목록 행과 같은 형식(아이콘 + 값)으로 쓴다.
+      게시일, 수정일, 섹션, 읽는 시간 순서. 작성자는 표시하지 않는다.
+      태그는 글 하단 대신 글 정보 바로 아래에 둔다.
+    {%- endcomment -%}
     <div class="post-meta text-muted">
-      <!-- published date -->
-      <span>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
-      </span>
-
-      <!-- lastmod date -->
-      {% if page.last_modified_at and page.last_modified_at != page.date %}
+      <div class="post-meta-line">
         <span>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
+          <i class="far fa-calendar fa-fw me-1"></i>
+          {% include datetime.html date=page.date tooltip=true lang=lang %}
         </span>
+
+        {% if page.last_modified_at and page.last_modified_at != page.date %}
+          <span>
+            <i class="fas fa-history fa-fw me-1"></i>
+            {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
+          </span>
+        {% endif %}
+
+        {% if page.section %}
+          <span>
+            <i class="far fa-folder-open fa-fw me-1"></i>
+            <span class="categories">{{ page.section }}</span>
+          </span>
+        {% endif %}
+
+        <span>
+          <i class="far fa-clock fa-fw me-1"></i>
+          {% include read-time.html content=content lang=lang %}
+        </span>
+      </div>
+
+      {% if page.tags.size > 0 %}
+        <div class="post-tags">
+          <i class="fa fa-tags fa-fw me-1"></i>
+          {% for tag in page.tags %}
+            <a
+              href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
+              class="post-tag no-text-decoration"
+            >
+              {{- tag -}}
+            </a>
+          {% endfor %}
+        </div>
       {% endif %}
 
       {% if page.image %}
@@ -51,49 +82,6 @@ script_includes:
           {%- endif -%}
         </div>
       {% endif %}
-
-      <div class="d-flex justify-content-between">
-        <!-- author(s) -->
-        <span>
-          {% if page.author %}
-            {% assign authors = page.author %}
-          {% elsif page.authors %}
-            {% assign authors = page.authors %}
-          {% endif %}
-
-          {{ site.data.locales[lang].post.written_by }}
-
-          <em>
-            {% if authors %}
-              {% for author in authors %}
-                {% if site.data.authors[author].url -%}
-                  <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-                {%- else -%}
-                  {{ site.data.authors[author].name }}
-                {%- endif %}
-                {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
-              {% endfor %}
-            {% else %}
-              <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-            {% endif %}
-          </em>
-        </span>
-
-        <div>
-          <!-- pageviews -->
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-            <span>
-              <em id="pageviews">
-                <i class="fas fa-spinner fa-spin small"></i>
-              </em>
-              {{ site.data.locales[lang].post.pageview_measure }}
-            </span>
-          {% endif %}
-
-          <!-- read time -->
-          {% include read-time.html content=content prompt=true lang=lang %}
-        </div>
-      </div>
     </div>
   </header>
 
@@ -125,7 +113,7 @@ script_includes:
 
   <div class="post-tail-wrapper text-muted">
     {%- comment -%}
-      Chirpy 7.6의 post.html을 복사해 한 가지만 바꿨다.
+      Chirpy 7.6의 post.html을 복사해 바꿨다. (글 정보와 태그 위치는 header 안 주석 참고)
       이 블로그는 카테고리 대신 섹션(DA, DE, DS, AI)으로 글을 나누므로
       글 하단의 카테고리 링크를 뺐다. 섹션은 상단 경로(홈 > DE > 글 제목)에서 이동한다.
     {%- endcomment -%}
@@ -136,20 +124,6 @@ script_includes:
       </div>
     {% endif %}
 
-    <!-- tags -->
-    {% if page.tags.size > 0 %}
-      <div class="post-tags">
-        <i class="fa fa-tags fa-fw me-1"></i>
-        {% for tag in page.tags %}
-          <a
-            href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
-            class="post-tag no-text-decoration"
-          >
-            {{- tag -}}
-          </a>
-        {% endfor %}
-      </div>
-    {% endif %}
 
     <div
       class="

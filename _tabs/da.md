@@ -5,8 +5,6 @@ order: 1
 subtitle: Data Architecture & Analytics
 ---
 
-**{{ page.subtitle }}**
-
 {::nomarkdown}
 {% include section-list.html section="DA" %}
 {:/nomarkdown}

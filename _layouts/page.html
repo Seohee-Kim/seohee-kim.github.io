@@ -1,0 +1,31 @@
+---
+layout: default
+---
+
+{%- comment -%}
+  Chirpy 7.6의 page.html을 복사해 바꿨다.
+  모든 탭 페이지(DA, DE, DS, AI, 태그, 정보)를 같은 머리 구조로 그린다.
+  제목(사이드바 메뉴 이름) 아래에 영어 설명을 둔다.
+  설명은 탭 파일의 subtitle, 없으면 테마 영어 문구(Tags, About)를 쓴다.
+{%- endcomment -%}
+
+{% include lang.html %}
+
+<article class="px-1">
+  {% if page.layout == 'page' or page.collection == 'tabs' %}
+    {% assign tab_key = page.title | downcase %}
+    {% assign title = site.data.locales[lang].tabs[tab_key] | default: page.title %}
+    {% assign subtitle = page.subtitle | default: site.data.locales.en.tabs[tab_key] %}
+    <h1 class="dynamic-title">
+      {{ title }}
+    </h1>
+    <div class="content">
+      {% if subtitle %}
+        <p class="page-subtitle"><strong>{{ subtitle }}</strong></p>
+      {% endif %}
+      {{ content }}
+    </div>
+  {% else %}
+    {{ content }}
+  {% endif %}
+</article>

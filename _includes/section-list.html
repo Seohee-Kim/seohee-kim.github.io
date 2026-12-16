@@ -1,12 +1,16 @@
 {%- comment -%}
-  섹션 탭(DA, DE, DS, AI)의 글 목록.
-  홈 화면(_layouts/home.html)과 같은 행 모양으로 그린다.
+  글 목록 행. 섹션 탭(DA, DE, DS, AI)과 태그별 페이지가 같은 모양으로 쓴다.
   사용법: {% include section-list.html section="DA" %}
+          {% include section-list.html posts=page.posts %}
 {%- endcomment -%}
 
 {% include lang.html %}
 
-{% assign entries = site.posts | where: "section", include.section | where_exp: "item", "item.hidden != true" %}
+{% if include.posts %}
+  {% assign entries = include.posts | where_exp: "item", "item.hidden != true" %}
+{% else %}
+  {% assign entries = site.posts | where: "section", include.section | where_exp: "item", "item.hidden != true" %}
+{% endif %}
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% if entries.size > 0 %}

@@ -153,7 +153,7 @@ pwa:
     deny_paths:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
 
-paginate: 10
+# paginate: 10  # 홈은 글 목록 대신 분야 카드를 보여주므로 페이지 넘김을 쓰지 않는다.
 
 # The base URL of your site
 baseurl: ""

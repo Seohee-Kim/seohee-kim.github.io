@@ -1,0 +1,18 @@
+---
+layout: page
+---
+
+{%- comment -%}
+  Chirpy 7.6의 tag.html을 대신한다.
+  태그별 페이지도 탭 페이지와 같은 머리 구조(제목, 영어 설명)와 홈과 같은 글 목록 행을 쓴다.
+{%- endcomment -%}
+
+{% include lang.html %}
+
+<h1 class="dynamic-title">
+  {{ page.title }}
+</h1>
+<div class="content">
+  <p class="page-subtitle"><strong>{{ site.data.locales.en.tabs.tags }}</strong></p>
+  {% include section-list.html posts=page.posts %}
+</div>

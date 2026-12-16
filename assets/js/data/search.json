@@ -5,7 +5,7 @@ swcache: true
 
 {%- comment -%}
   Chirpy 7.6의 search.json을 복사해 한 줄만 바꿨다.
-  검색 결과의 분류에 카테고리 대신 글의 섹션(DA, DE, DS, AI)을 보여준다.
+  검색 결과의 분류에 카테고리 대신 글의 섹션(DA, DE, DS, AI)을, 날짜는 목록 행과 같은 2026/12/14 형식으로 쓴다.
 {%- endcomment -%}
 
 [
@@ -15,7 +15,7 @@ swcache: true
     "url": {{ post.url | relative_url | jsonify }},
     "categories": {{ post.section | default: '' | jsonify }},
     "tags": {{ post.tags | join: ', ' | jsonify }},
-    "date": {{ post.date | jsonify }},
+    "date": {{ post.date | date: '%Y/%m/%d' | jsonify }},
     {% capture content -%}{% include post-summary.html full_text=true %}{%- endcapture -%}
     "content": {{ content | jsonify }}
   }{% unless forloop.last %},{% endunless %}

@@ -68,6 +68,9 @@
       {% elsif page.collection == 'tabs' or page.layout == 'page' %}
         {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
         {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
+      {% elsif page.section %}
+        {%- comment -%} 글 페이지의 모바일 상단 제목은 상단 경로처럼 글의 섹션 이름을 쓴다. {%- endcomment -%}
+        {{- page.section -}}
       {% else %}
         {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
       {% endif %}

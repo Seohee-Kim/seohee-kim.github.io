@@ -5,8 +5,6 @@ order: 3
 subtitle: Data Science
 ---
 
-**{{ page.subtitle }}**
-
 {::nomarkdown}
 {% include section-list.html section="DS" %}
 {:/nomarkdown}

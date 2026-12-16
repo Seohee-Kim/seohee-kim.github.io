@@ -1,0 +1,46 @@
+<!--
+  Jekyll Simple Search loader
+  See: <https://github.com/christian-fei/Simple-Jekyll-Search>
+-->
+
+{%- comment -%}
+  Chirpy 7.6의 search-loader.html을 복사해 바꿨다.
+  검색 결과의 글 정보를 목록 행과 같게 한다: 달력 아이콘 + 날짜, 폴더 아이콘 + 섹션.
+{%- endcomment -%}
+
+{% capture result_elem %}
+  <article class="px-1 px-sm-2 px-lg-4 px-xl-0">
+    <header>
+      <h2><a href="{url}">{title}</a></h2>
+      <div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1">
+        {date}
+        {categories}
+      </div>
+    </header>
+    <p>{content}</p>
+  </article>
+{% endcapture %}
+
+{% capture not_found %}<p class="mt-5">{{ site.data.locales[include.lang].search.no_results }}</p>{% endcapture %}
+
+<script>
+  {% comment %} Note: dependent library will be loaded in `js-selector.html` {% endcomment %}
+  document.addEventListener('DOMContentLoaded', () => {
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('search-input'),
+      resultsContainer: document.getElementById('search-results'),
+      json: '{{ '/assets/js/data/search.json' | relative_url }}',
+      searchResultTemplate: '{{ result_elem | strip_newlines }}',
+      noResultsText: '{{ not_found }}',
+      templateMiddleware: function(prop, value, template) {
+        if (prop === 'date') {
+          return value === '' ? '' : `<div class="me-sm-4"><i class="far fa-calendar fa-fw me-1"></i>${value}</div>`;
+        }
+
+        if (prop === 'categories') {
+          return value === '' ? '' : `<div><i class="far fa-folder-open fa-fw me-1"></i>${value}</div>`;
+        }
+      }
+    });
+  });
+</script>
