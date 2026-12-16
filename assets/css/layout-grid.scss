@@ -52,6 +52,12 @@ body > .mermaidTooltip:empty { display: none; }
     top: var(--layout-content-gap);
   }
 
+  /* 제목과 설명이 있는 목록 페이지(홈, 섹션 탭): 오른쪽 패널을 글 목록 위 선에 맞춘다.
+     제목 줄 높이 + 제목과 설명 사이 + 설명 줄 높이 + 설명과 목록 사이 */
+  main:has(> article > h1.dynamic-title + .content > p:first-child > strong:only-child) + #panel-wrapper > .access {
+    margin-top: calc(clamp(1.5rem, 2.3vw, 1.875rem) * 1.4 + 0.25rem + 1.8rem + 1.5rem) !important;
+  }
+
   #sidebar .sidebar-bottom,
   #main-wrapper footer {
     box-sizing: border-box;

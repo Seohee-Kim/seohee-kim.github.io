@@ -13,7 +13,6 @@
 title: "글 제목"
 date: 2026-12-15 09:00:00 +0900
 section: DA
-categories: ["데이터 분석"]
 tags: ["sql", "bigquery"]
 description: "글의 핵심을 한두 문장으로 요약"
 ---
@@ -21,7 +20,8 @@ description: "글의 핵심을 한두 문장으로 요약"
 
 - `title`과 `section`을 지정한다. `section`은 대문자로 `DA`, `DE`, `DS`, `AI` 중 하나를 쓴다. 이 값으로 섹션 탭의 글 목록을 구성한다.
 - 발행 시각 `date`는 한국 시간으로 쓰고 `+0900`을 붙인다.
-- `categories`와 `tags`는 필요할 때 쓴다. 태그는 소문자로 통일한다. `description`은 목록에 표시하는 요약이다.
+- `tags`는 필요할 때 쓴다. 태그는 소문자로 통일한다. `description`은 목록에 표시하는 요약이다.
+- `categories`는 쓰지 않는다. 글 분류는 `section`으로 하고, 목록과 검색 결과의 분류에도 `section` 값이 표시된다.
 
 ## 본문
 

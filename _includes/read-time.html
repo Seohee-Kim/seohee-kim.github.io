@@ -1,0 +1,38 @@
+<!-- Calculate the post's reading time, and display the word count in tooltip -->
+
+{% assign words = include.content | strip_html | number_of_words: 'auto' %}
+
+<!-- words per minute -->
+
+{% assign wpm = 180 %}
+{% assign min_time = 1 %}
+
+{% assign read_time = words | divided_by: wpm %}
+
+{% unless read_time > 0 %}
+  {% assign read_time = min_time %}
+{% endunless %}
+
+{% capture read_prompt %}
+  {{- site.data.locales[include.lang].post.read_time.prompt -}}
+{% endcapture %}
+
+<!-- return element -->
+<span
+  class="readtime"
+  data-bs-toggle="tooltip"
+  data-bs-placement="bottom"
+  title="{{ words }} {{ site.data.locales[include.lang].post.words }}"
+>
+  {%- comment -%}
+    Chirpy 7.6의 read-time.html을 복사해 순서만 바꿨다.
+    "6 분읽는 시간" 대신 "읽는 시간 6분"으로 이름표를 앞에, 값을 뒤에 둔다.
+  {%- endcomment -%}
+  {%- if include.prompt -%}
+    {{ read_prompt }}{{ ' ' }}
+  {%- endif -%}
+  <em>
+    {{- read_time -}}
+    {{- site.data.locales[include.lang].post.read_time.unit -}}
+  </em>
+</span>

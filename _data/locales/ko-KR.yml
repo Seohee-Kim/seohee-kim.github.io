@@ -15,3 +15,7 @@ panel:
   lastmod: 최근 글 목록
   trending_tags: 자주 쓴 태그
   toc: 바로가기
+
+# 글 정보: "게시 날짜", "작성자 이름", "읽는 시간 N분"처럼 한국어 이름표와 값 순서로 통일
+post:
+  written_by: 작성자

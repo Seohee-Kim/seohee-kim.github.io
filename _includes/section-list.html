@@ -69,15 +69,10 @@
                   <i class="far fa-calendar fa-fw me-1"></i>
                   {% include datetime.html date=post.date lang=lang %}
 
-                  <!-- categories -->
-                  {% if post.categories.size > 0 %}
+                  <!-- 분류: 카테고리 대신 글의 섹션(DA, DE, DS, AI)을 보여준다 -->
+                  {% if post.section %}
                     <i class="far fa-folder-open fa-fw me-1"></i>
-                    <span class="categories">
-                      {% for category in post.categories %}
-                        {{ category }}
-                        {%- unless forloop.last -%},{%- endunless -%}
-                      {% endfor %}
-                    </span>
+                    <span class="categories">{{ post.section }}</span>
                   {% endif %}
                 </div>
 

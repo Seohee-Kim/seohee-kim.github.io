@@ -225,7 +225,7 @@ exclude:
   - "package*.json"
 
 jekyll-archives:
-  enabled: [categories, tags]
+  enabled: [tags] # 카테고리 페이지는 만들지 않는다. 글은 섹션(DA, DE, DS, AI)으로 나눈다.
   layouts:
     category: category
     tag: tag
