@@ -1260,7 +1260,11 @@ main article header .post-meta {
   display: inline-flex;
   align-items: center;
   gap: var(--meta-icon-gap);
-  margin: 0 var(--meta-item-gap) 0 0 !important;
+  margin: 0 !important;
+}
+
+#search-results .post-meta {
+  column-gap: var(--meta-item-gap);
 }
 
 /* 오른쪽 패널의 자주 쓴 태그 */
@@ -1420,5 +1424,30 @@ main:has(#tags-chart) + #panel-wrapper .access > section:not(#access-lastmod) {
 
   > a {
     margin-right: 0 !important;
+  }
+}
+
+/* 좁은 화면 규칙: 넓은 화면과 같은 구성을 유지한다 */
+
+/* 목차는 오른쪽 칸이 보일 때만 쓴다. 칸이 없는 폭에서는 버튼과 팝업으로 바꾸지 않고 보여주지 않는다. */
+#toc-bar,
+#toc-solo-trigger,
+#toc-popup {
+  display: none !important;
+}
+
+/* 페이지 제목은 모든 폭에서 본문 맨 위에 보인다 */
+#main-wrapper h1.dynamic-title {
+  display: block;
+}
+
+@media (max-width: 849.98px) {
+  /* 글 제목과 같은 높이에서 시작한다 */
+  #main-wrapper main > article > h1.dynamic-title {
+    margin-top: 2rem;
+  }
+
+  #topbar-title {
+    font-size: 1rem;
   }
 }

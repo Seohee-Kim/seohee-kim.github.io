@@ -63,17 +63,11 @@
     </button>
 
     <div id="topbar-title">
-      {% if page.layout == 'home' %}
-        {{- site.data.locales[include.lang].tabs.home | capitalize -}}
-      {% elsif page.collection == 'tabs' or page.layout == 'page' %}
-        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
-        {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
-      {% elsif page.section %}
-        {%- comment -%} 글 페이지의 모바일 상단 제목은 상단 경로처럼 글의 섹션 이름을 쓴다. {%- endcomment -%}
-        {{- page.section -}}
-      {% else %}
-        {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
-      {% endif %}
+      {%- comment -%}
+        좁은 화면에서는 사이드바가 숨으므로 상단 가운데에 사이트 이름을 둔다.
+        페이지 제목은 넓은 화면과 똑같이 본문 맨 위에 보인다.
+      {%- endcomment -%}
+      {{- site.title -}}
     </div>
 
     <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
