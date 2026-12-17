@@ -2,6 +2,8 @@
 
 [Chirpy 데모](https://chirpy.cotes.page/)의 화면 구성을 참고한다. 저장소의 화면 소스는 [테마 폴더](../site/theme/)와 [정적 파일 폴더](../site/assets/)에 있다.
 
+화면 코드와 반응형 배치에 적용한다. 글 본문에서 사용할 서식은 [블로그 글 작성 및 서식 규칙](chirpy-writing-guide.md)을 따른다.
+
 ## 디자인
 
 - [상단 경로](../site/theme/includes/topbar.html)는 메뉴 계층을 표시한다. 글 페이지에서는 홈 > 섹션(DA, DE, DS, AI) > 글 제목 순서로 표시한다.
@@ -42,3 +44,8 @@
 - 글 페이지의 오른쪽 패널에는 목차만 둔다. 최근 글 목록과 자주 쓴 태그는 목록 페이지에서만 보인다.
 - [문구 설정](../site/theme/data/locales/ko-KR.yml)에서 푸터, 글 하단 라이선스 문구와 같은 줄의 공유 문구(Share)를 영어로 바꾸고, 섹션 탭 이름을 등록한다. 적지 않은 문구는 테마의 한국어 문구를 쓴다.
 - [아이콘 설정](../site/theme/sass/site-icons.scss)에서 테마의 Font Awesome 아이콘 클래스를 [Lucide 아이콘](../site/assets/icons/lucide/)과 [브랜드 로고](../site/assets/icons/brands/)로 바꿔 그린다. Lucide는 ISC 라이선스, 브랜드 로고는 Simple Icons(CC0)를 쓴다.
+
+## 화면 변경 검증
+
+- [마크다운 요소 미리보기](https://seohee-kim.github.io/posts/blog-format/)를 밝은 화면과 어두운 화면에서 확인한다.
+- 좁은 화면에서 제목, 표, 코드, 수식, 이미지가 화면 너비에 맞는지 확인한다. 화면 표시가 바뀌면 이 문서의 설명과 실제 코드를 함께 갱신한다.
