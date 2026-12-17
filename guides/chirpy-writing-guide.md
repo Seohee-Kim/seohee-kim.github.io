@@ -2,9 +2,13 @@
 
 ## 파일과 발행
 
-- 초안은 `_drafts/`에 두고 머리말에 `published: false`를 넣는다.
-- 발행할 때는 `_posts/YYYY-MM-DD-slug.md`로 옮기고 `published: false`를 삭제한다.
+- 초안은 `site/_drafts/`에 두고 머리말에 `published: false`를 넣는다.
+- 발행할 때는 `site/_posts/YYYY-MM-DD-slug.md`로 옮기고 `published: false`를 삭제한다.
 - `slug`는 영어 소문자와 하이픈으로 쓴다. `sql-notes`의 글 주소는 `/posts/sql-notes/`다.
+
+- 글 이미지는 `site/assets/img/posts/<slug>/`에 모은다. 글에서는 `/assets/img/posts/<slug>/`로 참조한다.
+- 초안에 연결된 분석 노트북은 초안과 같은 폴더에 보관하고 상대경로로 연결한다.
+- 원본 이미지, 수식, 결과표는 해당 문단에 배치한다. 공개 전에 정확한 매출 수치 등 민감한 값만 가린다.
 
 ## 머리말
 
