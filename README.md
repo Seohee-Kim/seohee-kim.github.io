@@ -17,7 +17,7 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 
 ## 문서
 
-- [블로그 Markdown 서식 기준표](guides/blog-markdown-reference.md)는 서식의 문법과 모양을 확인할 때 본다.
+- [블로그 Markdown 서식 기준표](guides/blog-markdown-reference.md)는 블로그 전용 서식 문법을 확인할 때 본다.
 - [블로그 글 편집과 발행 규칙](guides/blog-writing-guide.md)은 원문을 글로 다듬고 발행할 때 본다.
 - [블로그 화면 개발 가이드](guides/blog-ui-guide.md)는 블로그 화면을 고칠 때 본다.
 - [블로그 초안](site/_drafts/)
