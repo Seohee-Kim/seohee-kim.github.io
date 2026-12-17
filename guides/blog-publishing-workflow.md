@@ -1,0 +1,32 @@
+# 블로그 파일 관리 및 발행 규칙
+
+## 파일과 발행
+
+- 초안은 `site/_drafts/`에 두고 머리말에 `published: false`를 넣는다.
+- 사용자가 발행을 요청한 글만 발행한다.
+- 발행할 때는 `site/_posts/YYYY-MM-DD-slug.md`로 옮기고 `published: false`를 삭제한다.
+- `slug`는 영어 소문자와 하이픈으로 쓴다. `sql-notes`의 글 주소는 `/posts/sql-notes/`다.
+
+- 글 이미지는 글의 파일명에서 날짜와 확장자를 뺀 이름을 써서 `site/assets/img/posts/<slug>/`에 모은다. 초안이 발행돼도 이미지 폴더와 URL은 그대로 둔다. 글에서는 `/assets/img/posts/<slug>/`로 참조한다.
+- 분석 노트북은 비공개 `dev-archives`에 보관한다. 초안과 확장자를 제외한 같은 파일명을 사용한다.
+- 초안 파일명을 바꿀 때는 연결된 노트북 파일명과 초안 안의 노트북 참조도 같은 작업에서 갱신한다. 제목만 바뀌고 초안 파일명이 같으면 노트북 파일명은 유지한다.
+- 공개 전에 정확한 매출 수치 등 민감한 값만 가린다.
+
+## 머리말
+
+```yaml
+---
+title: "글 제목"
+date: 2026-12-15 09:00:00 +0900
+section: DA
+tags: ["sql", "bigquery"]
+description: "글의 핵심을 한두 문장으로 요약"
+---
+```
+
+- `title`과 `section`을 지정한다. `section`은 대문자로 `DA`, `DE`, `DS`, `AI` 중 하나를 쓴다. 이 값으로 섹션 탭의 글 목록을 구성한다.
+- 발행 시각 `date`는 한국 시간으로 쓰고 `+0900`을 붙인다.
+- `tags`는 필요할 때 쓴다. 태그는 소문자로 통일한다. `description`은 목록에 표시하는 요약이다.
+- `categories`는 쓰지 않는다. 글 분류는 `section`으로 하고, 목록과 검색 결과의 분류에도 `section` 값이 표시된다.
+
+[블로그 글 작성 규칙](chirpy-writing-guide.md)
