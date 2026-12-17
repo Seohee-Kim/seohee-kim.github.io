@@ -19,8 +19,7 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 
 - [화면 개발 가이드](guides/blog-ui-guide.md)
 - [블로그 글 작성 규칙](guides/chirpy-writing-guide.md)
-- [블로그 초안과 분석 노트북](site/_drafts/)
-- [GitHub 저장소 등록 및 문서 작성 지침](guides/github-repository-workflow.md)
+- [블로그 초안](site/_drafts/)
 - [Chirpy 공식 데모](https://chirpy.cotes.page/)는 이 블로그의 디자인 레퍼런스입니다. 왼쪽 프로필과 메뉴, 가운데 글 목록, 오른쪽 최근 글 목록과 자주 쓴 태그 구성을 참고했습니다.
 - [Chirpy 테마 저장소](https://github.com/cotes2020/jekyll-theme-chirpy)
 
@@ -32,7 +31,7 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 | [guides/](guides/) | 작성 규칙과 저장소 관리 지침 |
 | [site/](site/) | Jekyll 사이트 소스 |
 
-`site/_drafts/`는 초안과 연결된 노트북, `site/_posts/`는 발행 글을 담는다. `site/_tabs/`는 메뉴 컬렉션이다. 화면 소스는 `site/theme/` 아래에 모은다. `layouts/`는 페이지 틀, `includes/`는 공통 요소, `data/`는 화면 문구와 설정, `sass/`는 Sass 공통 코드다. 브라우저에서 읽는 CSS, JavaScript, 아이콘과 글 이미지는 `site/assets/`에 둔다.
+`site/_drafts/`는 미발행 글, `site/_posts/`는 발행 글을 담는다. `site/_tabs/`는 메뉴 컬렉션이다. 화면 소스는 `site/theme/` 아래에 모은다. `layouts/`는 페이지 틀, `includes/`는 공통 요소, `data/`는 화면 문구와 설정, `sass/`는 Sass 공통 코드다. 브라우저에서 읽는 CSS, JavaScript, 아이콘과 글 이미지는 `site/assets/`에 둔다.
 
 GitHub Actions는 `site/`를 Jekyll 소스 폴더로 지정해 빌드한다. 저장소 경로의 `site/`는 블로그 주소에 붙지 않는다.
 
