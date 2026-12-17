@@ -1451,3 +1451,18 @@ main:has(#tags-chart) + #panel-wrapper .access > section:not(#access-lastmod) {
     font-size: 1rem;
   }
 }
+
+/* ==========================================================
+   코드 블록: 줄 번호 없음이 기본 (테마의 .nolineno 처리와 같은 방식)
+   ========================================================== */
+div[class*='language-'],
+div.highlighter-rouge {
+  td:first-child {
+    padding: 0 !important;
+    margin-right: 0;
+
+    .lineno {
+      display: none;
+    }
+  }
+}
