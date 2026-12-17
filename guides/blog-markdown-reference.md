@@ -1,6 +1,6 @@
 # 서식 원칙
 
-이 문서는 Markdown 기본 문법 위에서 이 블로그의 Chirpy 테마와 Kramdown이 추가로 제공하는 전용 문법의 고정 기준이다. 굵게, 목록, 링크, 인용문 같은 기본 문법은 다루지 않는다. 렌더링된 모양은 [마크다운 요소 미리보기 원본](../site/_posts/2026-12-14-blog-format.md)과 [발행 화면](https://seohee-kim.github.io/posts/blog-format/)을 쌍으로 확인한다. 예시 글을 `site/_drafts/`로 옮기면 원본 링크를 새 경로로 갱신하고, 발행 화면 링크는 지운다.
+이 문서는 Markdown 기본 문법 위에서 이 블로그의 Chirpy 테마와 Kramdown이 추가로 제공하는 전용 문법의 고정 기준이다. 굵게, 목록, 링크, 인용문 같은 기본 문법은 다루지 않는다. 렌더링된 모양은 [마크다운 요소 미리보기 원본](../site/_posts/2026-12-14-blog-format.md)과 [발행 화면](https://seohee-kim.github.io/posts/blog-format/)을 쌍으로 확인한다.
 
 - 글을 다듬으며 개별 서식의 모양을 바꾸지 않는다.
 - 어떤 서식을 얼마나 쓸지는 [글짓기 원칙](blog-writing-guide.md)에서 정한다. 이 문서는 문법만 정한다.
