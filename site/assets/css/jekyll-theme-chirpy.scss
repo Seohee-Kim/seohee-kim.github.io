@@ -18,7 +18,7 @@
 {%- endif -%}
 ';
 
-/* 아이콘: Lucide 선 아이콘과 Simple Icons 브랜드 로고 (_sass/site-icons.scss) */
+/* 아이콘: Lucide 선 아이콘과 Simple Icons 브랜드 로고 (theme/sass/site-icons.scss) */
 @use 'site-icons' with (
   $icon-root: '{{ "/assets/icons/" | relative_url }}'
 );

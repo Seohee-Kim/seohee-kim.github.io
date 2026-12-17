@@ -2,9 +2,12 @@
 
 # Import the theme
 theme: jekyll-theme-chirpy
+layouts_dir: theme/layouts
+includes_dir: theme/includes
+data_dir: theme/data
 
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
-# If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
+# If it has the same name as one of the files in folder `theme/data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
 lang: ko-KR
 
@@ -200,6 +203,7 @@ defaults:
       permalink: /:title/
 
 sass:
+  sass_dir: theme/sass
   style: compressed
 
 compress_html:
@@ -212,6 +216,7 @@ compress_html:
     envs: [development]
 
 exclude:
+  - theme
   - guides
   - AGENTS.md
   - "*.gem"
