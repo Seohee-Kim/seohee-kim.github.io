@@ -1,31 +1,70 @@
 # 블로그 화면 개발 가이드
 
-[Chirpy 데모](https://chirpy.cotes.page/)의 화면 구성을 참고한다. 저장소의 화면 소스는 [테마 폴더](../site/theme/)와 [정적 파일 폴더](../site/assets/)에 있다.
+블로그 화면 코드와 반응형 배치를 고칠 때 본다. [Chirpy 데모](https://chirpy.cotes.page/)의 화면 구성을 참고한다. 화면 소스는 [테마 폴더](../site/theme/)와 [정적 파일 폴더](../site/assets/)에 있다. 본문 요소의 서식은 [Markdown 서식 기준표](blog-markdown-reference.md)에서 확인한다.
 
-화면 코드와 반응형 배치에 적용한다. 본문 요소의 기준은 [Markdown 서식 기준표](blog-markdown-reference.md)에서 확인한다.
+## 모든 화면의 공통 기준
 
-## 디자인
+- 기본 화면은 다크 모드다. 화면 모드는 검색창 오른쪽 버튼에서만 바꾼다. 전환 버튼은 [화면 모드 전환 스크립트](../site/assets/js/theme-switch.js)가 만든다.
+- [테마 스타일](../site/assets/css/jekyll-theme-chirpy.scss)에서 밝은 모드와 어두운 모드의 색상, 글꼴, 카드와 사이드바 스타일을 설정한다. 링크, 태그, 버튼, 메뉴의 호버와 포커스는 모두 메인 컬러 한 가지로 표시한다.
+- 글꼴은 Pretendard Variable이다. [글꼴과 스크립트 설정](../site/theme/includes/metadata-hook.html)에서 글꼴, 다크 모드 기본값, 화면 모드 전환 스크립트를 불러온다.
+- 테마의 Font Awesome 아이콘 클래스는 [아이콘 설정](../site/theme/sass/site-icons.scss)에서 [Lucide 아이콘](../site/assets/icons/lucide/)과 [브랜드 로고](../site/assets/icons/brands/)로 바꿔 그린다. Lucide는 ISC 라이선스, 브랜드 로고는 Simple Icons(CC0)를 쓴다. 사이드바 메뉴, 사이드바 하단, 검색창, 화면 모드 버튼의 아이콘은 모두 16px이다.
+- 새 문구를 만들지 않고 기존 문구를 다시 쓴다. [문구 설정](../site/theme/data/locales/ko-KR.yml)에서 푸터, 글 하단 라이선스 문구와 같은 줄의 공유 문구(Share)를 영어로 바꾸고, 섹션 탭 이름을 등록한다. 적지 않은 문구는 테마의 한국어 문구를 쓴다.
+- 글은 카테고리 대신 섹션(DA, DE, DS, AI)으로 나눈다. 카테고리 페이지는 만들지 않는다.
+- [파비콘](../site/theme/includes/favicons.html)은 GitHub 프로필 사진을 쓴다. 브라우저 탭 제목은 모든 페이지가 "페이지 이름 | Seohee Kim"이다. 홈은 [head](../site/theme/includes/head.html)에서 바꾼다.
 
-- [상단 경로](../site/theme/includes/topbar.html)는 메뉴 계층을 표시한다. 글 페이지에서는 홈 > 섹션(DA, DE, DS, AI) > 글 제목 순서로 표시한다.
-- [파비콘](../site/theme/includes/favicons.html)은 GitHub 프로필 사진을 사용한다.
-- [테마 스타일](../site/assets/css/jekyll-theme-chirpy.scss)에서 Chirpy의 밝은 모드와 어두운 모드 색상, 글꼴, 카드와 사이드바 스타일을 설정한다.
-- 링크, 태그, 버튼, 메뉴의 호버와 포커스는 모두 메인 컬러 한 가지로 표시한다.
-- 기본 화면은 다크 모드다. 화면 모드는 검색창 오른쪽 버튼에서만 바꾼다.
-- [화면 모드 전환 스크립트](../site/assets/js/theme-switch.js)에서 검색창 오른쪽의 전환 버튼을 만든다.
-- [글꼴과 스크립트 설정](../site/theme/includes/metadata-hook.html)에서 Pretendard Variable, 다크 모드 기본값, 화면 모드 전환 스크립트를 불러온다.
-- 모든 페이지는 같은 머리 구조를 쓴다: 제목(사이드바 메뉴 이름) > 영어 설명 > 기준선 > 본문. [페이지 레이아웃](../site/theme/layouts/page.html)이 탭 페이지(DA, DE, DS, AI, 태그, 정보)를, [태그별 레이아웃](../site/theme/layouts/tag.html)과 [404](../site/assets/404.html)가 같은 구조를 쓴다. 영어 설명은 탭의 `subtitle`, 없으면 테마 영어 문구(Home, Tags, About)를 쓴다.
-- [글 목록 행](../site/theme/includes/section-list.html)은 섹션 탭과 태그별 페이지가 함께 쓴다.
-- 브라우저 탭 제목은 모든 페이지가 "페이지 이름 | Seohee Kim"이다. 홈은 [head](../site/theme/includes/head.html)에서 바꾼다.
+## 페이지 머리와 기준선
+
+- 모든 페이지는 같은 머리 구조를 쓴다: 제목(사이드바 메뉴 이름) > 영어 설명 > 기준선 > 본문. [페이지 레이아웃](../site/theme/layouts/page.html)이 탭 페이지(DA, DE, DS, AI, 태그, 정보)를 그리고, [태그별 레이아웃](../site/theme/layouts/tag.html)과 [404](../site/assets/404.html)가 같은 구조를 쓴다. 영어 설명은 탭의 `subtitle`, 없으면 테마 영어 문구(Home, Tags, About)를 쓴다.
 - 오른쪽 패널의 위쪽은 모든 페이지에서 설명 아래 기준선(본문 시작선)에 맞춘다. 정렬 규칙은 [레이아웃 기준선](../site/assets/css/layout-grid.scss)에 둔다.
-- 상단 바 아래 선과 푸터 위 선은 사이드바 하단 선처럼 본문 영역 양끝까지 긋는다. 상단 경로와 푸터 글자는 같은 크기와 색을 쓴다.
-- 사이드바 메뉴, 사이드바 하단, 검색창, 화면 모드 버튼의 아이콘은 모두 16px이다.
-- 글은 카테고리 대신 섹션으로 나눈다. 카테고리 페이지는 만들지 않는다.
-- 글 정보는 모든 곳(글 목록 행, 글 페이지, [검색 결과](../site/theme/includes/search-loader.html), 관련된 글)에서 아이콘 + 값 형식이다: 달력 + 날짜, 폴더 + 섹션. 글 페이지는 수정일(되돌리기 시계)과 읽는 시간(시계)을 더한다. 작성자는 표시하지 않는다.
-- [글 레이아웃](../site/theme/layouts/post.html)은 태그를 글 하단 대신 글 정보 바로 아래에 둔다.
-- 글 정보 글자와 태그 칩 글자는 같은 크기(13px)이고, 아이콘과 내용 사이 간격은 모든 곳에서 같다(0.375rem). 태그 칩은 글 페이지, 오른쪽 패널, 태그 페이지에서 같은 모양이다.
-- [태그 페이지](../site/theme/layouts/tags.html)는 태그 칩 목록과 태그별 글 수 막대 그래프(자주 쓴 태그)를 보여준다. 그래프가 있으므로 이 페이지에서는 오른쪽 패널의 자주 쓴 태그를 숨긴다.
-- 빈 상태 문구(아직 발행한 글이 없습니다.)는 목록 요약 글과 같은 크기, 더 연한 색이고 아래 선이 없다.
+- 상단 바 아래 선과 푸터 위 선은 사이드바 하단 선처럼 본문 영역 양끝까지 긋는다.
+
+## 글 정보와 태그 칩
+
+- 글 정보는 글이 나오는 모든 곳(글 목록 행, 글 페이지, 검색 결과, 관련된 글)에서 아이콘 + 값 형식이다: 달력 + 날짜, 폴더 + 섹션. 작성자는 표시하지 않는다.
+- 글 페이지는 수정일(되돌리기 시계)과 읽는 시간(시계)을 더한다. [읽는 시간 표시](../site/theme/includes/read-time.html)는 "6분"처럼 숫자와 단위를 붙여 쓴다.
+- 글 정보 글자와 태그 칩 글자는 같은 크기(13px)이고, 아이콘과 내용 사이 간격은 모든 곳에서 같다(0.375rem).
+- 태그 칩은 글 페이지, 오른쪽 패널, 태그 페이지에서 같은 모양이다.
+
+## 오른쪽 패널
+
+| 화면 | 패널 내용 |
+| --- | --- |
+| 홈, 섹션 목록, 태그별 목록, 정보 | 최근 글 목록, 자주 쓴 태그 |
+| 태그 | 최근 글 목록. 자주 쓴 태그는 본문 그래프와 겹쳐서 숨긴다. |
+| 글 | 목차(바로가기)만 |
+
+## 사이드바
+
+- 메뉴는 홈 아래 DA, DE, DS, AI를 두고, 태그와 정보는 독립 메뉴로 둔다.
+- 하단의 GitHub과 RSS 버튼은 간격 0.5rem으로 붙여 둔다.
+
+## 상단 바
+
+- [상단 경로](../site/theme/includes/topbar.html)는 메뉴 계층을 표시한다. 글 페이지에서는 홈 > 섹션(DA, DE, DS, AI) > 글 제목 순서로 표시한다. 상단 경로와 푸터 글자는 같은 크기와 색을 쓴다.
 - 검색창과 화면 모드 버튼은 같은 높이(2rem)다.
+
+## 홈
+
+- [홈](../site/theme/layouts/home.html) 본문은 [분야 카드](../site/theme/includes/home-sections.html)만 둔다. 카드마다 섹션 이름, 글 수, 탭 설명, 최근 글 최대 3개를 보여준다. 글이 적어도 최근 글 3줄 자리를 항상 확보한다.
+- 최근 글 목록은 오른쪽 패널에만 둔다. 홈은 글 목록이 없으므로 페이지 넘김(paginate)을 쓰지 않는다.
+
+## 섹션 목록과 태그별 목록
+
+- [글 목록 행](../site/theme/includes/section-list.html)은 섹션 탭(DA, DE, DS, AI)과 태그별 페이지가 함께 쓴다.
+- 빈 상태 문구(아직 발행한 글이 없습니다.)는 목록 요약 글과 같은 크기, 더 연한 색이고 아래 선이 없다.
+
+## 글 화면
+
+- [글 레이아웃](../site/theme/layouts/post.html)은 태그를 글 하단 대신 글 정보 바로 아래에 둔다.
+- 오른쪽 패널에는 목차만 둔다. 최근 글 목록과 자주 쓴 태그는 목록 페이지에서만 보인다.
+
+## 태그 페이지
+
+- [태그 페이지](../site/theme/layouts/tags.html)는 태그 칩 목록과 태그별 글 수 막대 그래프(자주 쓴 태그)를 보여준다.
+
+## 검색 결과
+
+- [검색 결과](../site/theme/includes/search-loader.html)의 글 정보도 목록 행과 같은 아이콘 + 값 형식과 간격을 쓴다.
 
 ## 좁은 화면
 
@@ -36,16 +75,8 @@
 - 850px 미만에서는 사이드바가 왼쪽 위 메뉴 버튼으로, 검색창이 검색 아이콘으로 바뀐다. 상단 가운데에는 사이트 이름이 보인다.
 - 목록 행, 글 정보, 검색 결과의 날짜와 분야는 모든 폭에서 한 줄에 같은 간격으로 놓인다.
 
-## 홈과 글 화면
-
-- [홈](../site/theme/layouts/home.html) 본문은 [분야 카드](../site/theme/includes/home-sections.html)만 둔다. 카드마다 섹션 이름, 글 수, 탭 설명, 최근 글 최대 3개를 보여준다. 글이 적어도 최근 글 3줄 자리를 항상 확보한다. 최근 글 목록은 오른쪽 패널에만 둔다. 홈은 글 목록이 없으므로 페이지 넘김(paginate)을 쓰지 않는다.
-- 새 문구를 만들지 않고 기존 문구를 다시 쓴다.
-- [읽는 시간 표시](../site/theme/includes/read-time.html)는 "6분"처럼 숫자와 단위를 붙여 쓴다.
-- 글 페이지의 오른쪽 패널에는 목차만 둔다. 최근 글 목록과 자주 쓴 태그는 목록 페이지에서만 보인다.
-- [문구 설정](../site/theme/data/locales/ko-KR.yml)에서 푸터, 글 하단 라이선스 문구와 같은 줄의 공유 문구(Share)를 영어로 바꾸고, 섹션 탭 이름을 등록한다. 적지 않은 문구는 테마의 한국어 문구를 쓴다.
-- [아이콘 설정](../site/theme/sass/site-icons.scss)에서 테마의 Font Awesome 아이콘 클래스를 [Lucide 아이콘](../site/assets/icons/lucide/)과 [브랜드 로고](../site/assets/icons/brands/)로 바꿔 그린다. Lucide는 ISC 라이선스, 브랜드 로고는 Simple Icons(CC0)를 쓴다.
-
 ## 화면 변경 검증
 
 - [마크다운 요소 미리보기](https://seohee-kim.github.io/posts/blog-format/)를 밝은 화면과 어두운 화면에서 확인한다.
-- 좁은 화면에서 제목, 표, 코드, 수식, 이미지가 화면 너비에 맞는지 확인한다. 화면 표시가 바뀌면 이 문서의 설명과 실제 코드를 함께 갱신한다. Markdown 요소의 동작도 달라지면 예시 글과 서식 기준표를 확인한다.
+- 좁은 화면에서 제목, 표, 코드, 수식, 이미지가 화면 너비에 맞는지 확인한다.
+- 화면 표시가 바뀌면 이 문서의 설명과 실제 코드를 함께 갱신한다. Markdown 요소의 동작도 달라지면 예시 글과 [Markdown 서식 기준표](blog-markdown-reference.md)를 확인한다.
