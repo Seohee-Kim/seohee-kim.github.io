@@ -24,7 +24,7 @@ published: false
 2. 두 추세 곡선 사이의 Dynamic Time Warping(DTW) 거리를 계산한다. DTW는 시간축에서 대응점을 유연하게 맞추므로 비슷한 피크가 며칠 앞서거나 뒤처지는 패턴을 비교할 수 있다.
 3. 키워드 간 DTW 거리 행렬을 바탕으로 평균 연결법(average linkage)으로 계층적 군집화를 수행한다. 덴드로그램에서 키워드가 어떤 순서와 거리에서 묶이는지 확인한다. 군집 수를 미리 고정하지 않는다.
 
-![STL 추세와 DTW 거리로 만든 키워드 군집 덴드로그램](/assets/img/posts/keyword-trend-clustering/dendrogram.webp)
+![STL 추세와 DTW 거리로 만든 키워드 군집 덴드로그램](/assets/posts/keyword-trend-clustering/dendrogram.webp)
 
 덴드로그램의 세로축은 군집이 합쳐지는 거리다. 그림에서는 ‘슬리퍼프레임’과 ‘슬리퍼침대프레임’이 낮은 거리에서 먼저 연결된다. 어떤 키워드가 함께 묶였는지와 다른 묶음과 얼마나 떨어져 있는지를 함께 확인할 수 있다.
 
@@ -41,7 +41,7 @@ $$
 
 $$\mu_i$$는 대상 키워드의 기간 평균 검색량이고, $$\mu_{-i}$$는 대상 키워드를 제외한 비교군의 기간 평균 검색량이다. 평균에 1을 더해 검색량이 0인 경우에도 로그 비율을 계산할 수 있게 한다.
 
-![기간별 비교군 대비 비율의 로그 차이 원본 수식](/assets/img/posts/keyword-trend-clustering/boost-ratio-formula.webp)
+![기간별 비교군 대비 비율의 로그 차이 원본 수식](/assets/posts/keyword-trend-clustering/boost-ratio-formula.webp)
 
 | 값 | 해석 |
 | --- | --- |
@@ -67,7 +67,7 @@ z_i =
 {1.4826 \times \operatorname{MAD}_{\mathrm{peers}}}
 $$
 
-![군집 크기에 따른 평균과 표준편차 또는 중앙값과 MAD 기반 원본 수식](/assets/img/posts/keyword-trend-clustering/final-z-formulas.webp)
+![군집 크기에 따른 평균과 표준편차 또는 중앙값과 MAD 기반 원본 수식](/assets/posts/keyword-trend-clustering/final-z-formulas.webp)
 
 결과에서는 상대 변화의 방향과 크기를 나타내는 `boost_ratio`와 이례성을 나타내는 `final_z`를 함께 읽는다. 아래 기준은 검토 대상을 고르는 데 사용하는 점수 구간이다.
 
@@ -79,7 +79,7 @@ $$
 
 ### 결과 읽기
 
-![키워드별 상대 증폭과 이례성 점수를 검토한 원본 결과표](/assets/img/posts/keyword-trend-clustering/analysis-results.webp)
+![키워드별 상대 증폭과 이례성 점수를 검토한 원본 결과표](/assets/posts/keyword-trend-clustering/analysis-results.webp)
 
 표의 `pre_mean`과 `post_mean`은 기간별 평균 검색량이다. `fold_log`는 키워드 자체의 전후 변화, `boost_ratio`는 비교군 대비 상대 변화, `final_z`는 비교군 안에서의 이례성을 보여준다. `score_raw`는 결과표의 별도 중간 점수다. `z_source`의 `tree`는 기존 묶음을, `padded`는 보강한 비교군을 사용했다는 표시다.
 

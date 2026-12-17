@@ -16,6 +16,6 @@
 | [site/_posts/](site/_posts/) | 발행 글 |
 | [site/_tabs/](site/_tabs/) | 메뉴 컬렉션 |
 | [site/theme/](site/theme/) | 화면 소스. `layouts/`는 페이지 틀, `includes/`는 공통 요소, `data/`는 화면 문구와 설정, `sass/`는 Sass 공통 코드 |
-| [site/assets/](site/assets/) | 브라우저에서 읽는 CSS, JavaScript, 아이콘과 글 이미지 |
+| [site/assets/](site/assets/) | 브라우저에서 읽는 CSS, JavaScript, 아이콘과 글 자산 |
 
 공통 문서 작성과 저장소 관리 규칙은 비공개 dev-guides의 GitHub 저장소 등록 및 문서 작성 지침을 따른다. 이 저장소는 공개라 README 규칙을 적용하지 않고 README를 두지 않는다.

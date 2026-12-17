@@ -78,7 +78,7 @@ $$
 대체 텍스트에는 이미지의 내용을 적는다. 캡션은 기본으로 쓰지 않는다. 이미지의 출처가 외부일 때만 이미지 바로 다음 줄에 기울임으로 출처를 적으면 테마가 캡션으로 렌더링한다. 크기 속성은 필요할 때만 지정한다. 이미지 파일의 저장 경로는 [글짓기 원칙](blog-writing-guide.md)을 따른다.
 
 ```markdown
-![대체 텍스트](/assets/img/posts/slug/figure.png){: width="160" height="160" }
+![대체 텍스트](/assets/posts/slug/figure.png){: width="160" height="160" }
 _출처: 외부 자료 이름_
 ```
 
