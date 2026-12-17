@@ -17,10 +17,9 @@ Seohee Kim의 데이터 분석과 데이터 엔지니어링 기록을 모은 기
 
 ## 문서
 
-- [화면 개발 가이드](guides/blog-ui-guide.md)
-- [블로그 글 편집 규칙](guides/chirpy-writing-guide.md)
-- [블로그 Markdown 서식 기준표](guides/blog-markdown-reference.md)
-- [블로그 파일 관리 및 발행 규칙](guides/blog-publishing-workflow.md)
+- [블로그 Markdown 서식 기준표](guides/blog-markdown-reference.md)는 서식의 문법과 모양을 확인할 때 본다.
+- [블로그 글 편집과 발행 규칙](guides/blog-writing-guide.md)은 원문을 글로 다듬고 발행할 때 본다.
+- [블로그 화면 개발 가이드](guides/blog-ui-guide.md)는 블로그 화면을 고칠 때 본다.
 - [블로그 초안](site/_drafts/)
 - [Chirpy 공식 데모](https://chirpy.cotes.page/)는 이 블로그의 디자인 레퍼런스입니다. 왼쪽 프로필과 메뉴, 가운데 글 목록, 오른쪽 최근 글 목록과 자주 쓴 태그 구성을 참고했습니다.
 - [Chirpy 테마 저장소](https://github.com/cotes2020/jekyll-theme-chirpy)
