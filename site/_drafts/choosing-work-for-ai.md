@@ -1,9 +1,10 @@
 ---
+title: "AI에 맡길 업무를 고르는 기준"
 section: AI
+tags: ["ai"]
+description: "AI에 맡기기 좋은 업무의 조건을 정리한 메모."
 published: false
 ---
-
-# AI에 맡길 업무를 고르는 기준
 
 - `1 + 1 = 1.9999`여도 되는 일
 - 사람이 직접 하면 힘든 일의 전처리

@@ -1,9 +1,10 @@
 ---
+title: "systemd로 Python 앱 상시 실행하기"
 section: DE
+tags: ["bash", "systemd"]
+description: "서버 부팅 시 Python 앱을 자동 시작하고 종료 시 재시작하는 systemd 서비스 등록 절차."
 published: false
 ---
-
-# systemd로 Python 앱 상시 실행하기
 
 서버가 부팅되면 앱을 시작한다. 앱 프로세스가 종료되면 5초 후 다시 시작한다. `systemctl stop`으로 직접 중지하면 자동으로 재시작하지 않는다.
 
@@ -32,7 +33,7 @@ sudo lsof -nP -iTCP:"$PORT" -sTCP:LISTEN
 ```
 
 - 출력이 없으면 서비스 파일을 만든다.
-- 터미널에서 직접 실행한 앱은 해당 터미널에서 `Ctrl+C`로 종료한다.
+- 터미널에서 직접 실행한 앱은 해당 터미널에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>로 종료한다.
 - 백그라운드에서 실행했다면 `COMMAND`, `USER`, `PID`를 확인한다. 아래 예시의 `12345`를 해당 앱의 PID로 바꾼다.
 
 ```bash
