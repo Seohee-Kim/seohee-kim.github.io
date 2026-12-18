@@ -6,16 +6,24 @@ description: "GCP VM에 로컬 SSH 키로 접속 환경을 만들고 Streamlit �
 published: false
 ---
 
-GCP Compute Engine VM에 Streamlit 앱을 배포하고 systemd 서비스로 상시 실행하는 절차다. 로컬 명령은 Windows PowerShell 기준이다.
+## 요약
 
-## 1. VM 생성
+GCP Compute Engine VM에 Streamlit 앱을 systemd 서비스로 배포한다. 로컬에서 만든 SSH 키로 접속 환경을 만들고, 재배포는 git pull과 서비스 재시작으로 처리한다.
+
+## 서론
+
+로컬 명령은 Windows PowerShell 기준이다. VM 생성부터 배포, 재배포까지 실행 순서대로 적었다.
+
+## 본론
+
+### 1. VM 생성
 
 - 머신 유형: e2-standard-4 (vCPU 4개, 메모리 16GB)
 - 방화벽: Streamlit 전용 포트 추가
 
-## 2. SSH 생성
+### 2. SSH 생성
 
-### 로컬에서 공개키 생성
+먼저 로컬에서 공개키를 생성한다.
 
 > **주의** SSH 키는 로컬에서 생성한다. VM 안에서 생성한 키는 GCP가 만료시키므로 로컬에서 고정된 키를 확보해야 한다.
 {: .prompt-warning }
@@ -39,15 +47,15 @@ Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub" | Set-Clipboard
 Get-Content "$env:USERPROFILE\.ssh\id_ed25519" -TotalCount 1
 ```
 
-### GitHub에 Deploy key 등록
+GitHub 저장소에 Deploy key를 등록한다.
 
 - 복사한 공개키를 GitHub 저장소의 Settings > Deploy keys > Add deploy key에 등록한다.
 - 쓰기가 필요할 때만 Allow write access를 체크한다. 대개 필요 없다.
 - 등록 후 Deploy keys 목록에서 키 이름과 읽기 권한을 확인한다.
 
-### VM에 공개키 등록
+VM 인스턴스에 공개키를 등록한다.
 
-- VM 편집 화면의 보안 항목에 있는 SSH 키에 공개키를 등록한다. 키 앞에 `ubuntu:`를 붙인다.
+- 편집 화면의 보안 항목에 있는 SSH 키에 등록한다. 키 앞에 `ubuntu:`를 붙인다.
 
    ```text
    ubuntu:<여기에 방금 복사한 공개키 한 줄>
@@ -77,17 +85,15 @@ Get-Content "$env:USERPROFILE\.ssh\id_ed25519" -TotalCount 1
    Updated [https://www.googleapis.com/compute/v1/projects/example-project/zones/asia-northeast3-a/instances/example-vm].
    ```
 
-## 3. 접속 확인
+### 3. 접속 확인
 
-### PowerShell에서 수동 접속 확인
-
-관리자 권한 PowerShell에서 실행한다.
+관리자 권한 PowerShell에서 수동 접속을 확인한다.
 
 ```powershell
 ssh -o IdentitiesOnly=yes -i "$env:USERPROFILE\.ssh\id_ed25519" ubuntu@192.0.2.10 -vvv
 ```
 
-### VS Code 접속 설정
+VS Code 원격 접속을 설정한다.
 
 ```powershell
 ssh -i C:\Users\user\.ssh\id_ed25519 ubuntu@192.0.2.10
@@ -103,9 +109,9 @@ Host 192.0.2.10
     ServerAliveCountMax 4
 ```
 
-## 4. 배포
+### 4. 배포
 
-### OS 세팅
+OS를 세팅한다.
 
 ```bash
 # 시스템 업데이트
@@ -129,7 +135,7 @@ echo 'net.ipv4.tcp_tw_reuse=1' | sudo tee -a /etc/sysctl.conf
 sudo sysctl -p
 ```
 
-### 앱 환경 구성과 깃 클론
+앱 디렉토리를 만들고 저장소를 클론한다.
 
 ```bash
 # 작업 디렉토리
@@ -140,7 +146,7 @@ git clone https://github.com/example/streamlit-app.git .
 # 비공개 저장소는 토큰이나 deploy key를 사용한다
 ```
 
-### 가상환경 생성과 의존성 설치
+가상환경을 만들고 의존성을 설치한다.
 
 ```bash
 # 파이썬 가상환경
@@ -152,7 +158,7 @@ pip install --upgrade pip
 pip install -r requirements.txt || pip install streamlit
 ```
 
-### Streamlit 테스트
+Streamlit을 수동으로 실행해 확인한다.
 
 ```bash
 streamlit run app.py --server.address=0.0.0.0 --server.port=8501
@@ -174,7 +180,7 @@ nano /home/ubuntu/app/.streamlit/secrets.toml
 chmod 600 /home/ubuntu/app/.streamlit/secrets.toml
 ```
 
-### systemd 서비스 등록과 방화벽 설정
+systemd 서비스로 등록하고 방화벽을 연다.
 
 ```bash
 sudo nano /etc/systemd/system/streamlit.service
@@ -209,7 +215,7 @@ sudo ufw allow 8501
 sudo ufw enable
 ```
 
-## 5. 재배포
+### 5. 재배포
 
 로컬에서 변경을 푸시한다.
 
@@ -253,3 +259,7 @@ echo "REMOTE: $(git rev-parse --short origin/main)"
 LOCAL : abc1234
 REMOTE: abc1234
 ```
+
+## 결론
+
+서비스 상태가 `active (running)`이고 로컬과 원격의 커밋 해시가 같으면 배포가 끝난 것이다. 이후 변경은 재배포 절차를 반복해 반영한다.
