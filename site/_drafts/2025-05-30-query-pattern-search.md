@@ -5,7 +5,7 @@ section: DA
 tags: ["python", "time-series", "z-score", "pearson-correlation", "euclidean-distance"]
 description: "주 초반 3일의 쿼리량을 과거 주와 Z-score로 비교하고, 유사한 주 3개의 남은 요일 평균으로 이번 주 추이를 예측한다."
 math: true
-published: true
+published: false
 ---
 
 ## 요약
