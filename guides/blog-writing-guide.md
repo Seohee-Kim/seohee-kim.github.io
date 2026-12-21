@@ -76,11 +76,11 @@
 
 ## 파일과 폴더
 
-- 초안은 `site/_drafts/`에 두고 머리말에 `published: false`를 넣는다.
-- 사용자가 발행을 요청한 글만 발행한다. 발행할 때는 `site/_posts/YYYY-MM-DD-slug.md`로 옮기고 `published`를 `true`로 바꾼다. 파일명의 날짜는 머리말의 `date`와 같게 쓴다.
+- 초안은 `site/_drafts/`에 두고 머리말에 `published: false`를 넣는다. 초안도 발행 글과 같게 파일명을 `YYYY-MM-DD-slug.md`로 쓰고, 날짜는 머리말의 `date`와 같게 한다.
+- 사용자가 발행을 요청한 글만 발행한다. 발행할 때는 파일명 그대로 `site/_posts/`로 옮기고 `published`를 `true`로 바꾼다.
 - `slug`는 영어 소문자와 하이픈으로 쓴다. `sql-notes`의 글 주소는 `/posts/sql-notes/`다.
-- 글에 넣는 이미지와 영상 같은 자산은 글의 파일명에서 날짜와 확장자를 뺀 이름으로 `site/assets/posts/<slug>/`에 모은다. 글에서는 `https://seohee-kim.github.io/assets/posts/<slug>/` 전체 주소로 참조한다. 전체 주소는 GitHub 미리보기와 발행 화면 양쪽에서 열린다. 초안이 발행돼도 자산 폴더와 URL은 그대로 둔다.
-- 분석 노트북은 비공개 `dev-archives`에 보관하고, 초안과 확장자를 제외한 같은 파일명을 쓴다. 초안 파일명을 바꾸면 연결된 노트북 파일명과 초안 안의 노트북 참조도 같은 작업에서 갱신한다. 제목만 바뀌거나 발행용 날짜 접두사만 생기면 노트북 파일명은 유지한다.
+- 글에 넣는 이미지와 영상 같은 자산은 글의 slug와 같은 이름으로 `site/assets/posts/<slug>/`에 모은다. 글에서는 `https://seohee-kim.github.io/assets/posts/<slug>/` 전체 주소로 참조한다. 전체 주소는 GitHub 미리보기와 발행 화면 양쪽에서 열린다. 초안이 발행돼도 자산 폴더와 URL은 그대로 둔다.
+- 분석 노트북은 비공개 `dev-archives`에 보관하고, 초안 파일명에서 날짜와 확장자를 뺀 이름을 쓴다. 초안의 slug를 바꾸면 연결된 노트북 파일명도 같은 작업에서 갱신한다. 날짜 접두사나 제목만 바뀌면 노트북 파일명은 유지한다.
 
 ## 머리말
 

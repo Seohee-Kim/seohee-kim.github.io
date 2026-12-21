@@ -44,6 +44,15 @@ def lint(path):
             errors.append(f"머리말에 {key}가 없다")
     if "categories" in head:
         errors.append("categories는 쓰지 않는다. section으로 분류한다")
+    import os
+    fname = os.path.basename(path)
+    if not re.match(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$", fname):
+        errors.append("파일명을 YYYY-MM-DD-slug.md로 쓴다")
+    mdate = re.search(r"date: (\d{4}-\d{2}-\d{2})", head)
+    if not mdate:
+        errors.append("머리말에 date(작성일)가 없다. 작성일은 사용자에게 확인한다")
+    elif not fname.startswith(mdate.group(1)):
+        errors.append(f"파일명 날짜와 머리말 date({mdate.group(1)})가 다르다")
     is_draft = "_drafts/" in path
     if is_draft and "published: false" not in head:
         errors.append("초안에는 published: false가 필요하다")
