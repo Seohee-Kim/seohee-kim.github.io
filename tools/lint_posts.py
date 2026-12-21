@@ -109,6 +109,8 @@ def lint(path):
         for w in FIGURATIVE_WORDS:
             if w in inline:
                 warnings.append(f"{n}행: 비유어 의심({w}). 정확한 서술어로 바꿀 수 있는지 확인한다")
+        for m2 in re.finditer(r"(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(?:개|건|배|곳|단위|번(?!째))", inline):
+            warnings.append(f"{n}행: 셈 표기 의심({m2.group(0)}). 아라비아 숫자에 한정사를 붙여 쓴다")
 
     if sec and sec.group(1) != "AI" and h2 != SECTION_SET:
         errors.append(f"H2 구성이 {h2}다. 요약, 서론, 본론, 결론 순서로 쓴다")
