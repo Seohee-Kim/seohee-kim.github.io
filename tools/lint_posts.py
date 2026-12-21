@@ -66,6 +66,7 @@ def lint(path):
     bold_by_sec, box_by_sec = {}, {}
     marks = total_boxes = 0
     has_math = False
+    conclusion_has_limit = False
     for n, ln in enumerate(body.split("\n"), 1):
         st = ln.strip()
         if st.startswith("```"):
@@ -93,6 +94,12 @@ def lint(path):
             sub = cur
         if re.match(r"^### ", st):
             sub = st[4:]
+        if cur == "요약":
+            for w in ("다만", "한계", "해야 한다", "잠정", "어렵다"):
+                if w in inline:
+                    warnings.append(f"{n}행: 요약에 한계나 남은 검증으로 보이는 표현({w})이 있다. 결론으로 옮긴다")
+        if cur == "결론" and "한계" in inline:
+            conclusion_has_limit = True
         bold_by_sec.setdefault(cur, 0)
         box_by_sec.setdefault(sub, 0)
         inline = re.sub(r"`[^`]*`", "", ln)
@@ -127,6 +134,8 @@ def lint(path):
 
     if sec and sec.group(1) != "AI" and h2 != SECTION_SET:
         errors.append(f"H2 구성이 {h2}다. 요약, 서론, 본론, 결론 순서로 쓴다")
+    if sec and sec.group(1) != "AI" and "결론" in h2 and not conclusion_has_limit:
+        warnings.append("결론에 한계가 없다. 한계는 항상 결론에 포함한다")
     for k, v in bold_by_sec.items():
         if v > 3:
             errors.append(f"'{k}' 절에 굵게가 {v}곳이다. 한 절 3곳 이하로 쓴다")
