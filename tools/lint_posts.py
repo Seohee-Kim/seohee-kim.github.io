@@ -22,6 +22,28 @@ SYNONYM_GROUPS = [
     ("이례성 점수", "이상 점수"), ("세션 시간", "체류 시간"),
     ("적합", "피팅"), ("교차검증", "교차 검증"),
 ]
+# 영문 줄임말 통계 용어와 원어. 글에서 처음 나올 때 "줄임말 (원어)"로 쓴다.
+ABBREVIATIONS = {
+    "SARIMAX": "Seasonal AutoRegressive Integrated Moving Average with eXogenous regressors",
+    "ADF": "Augmented Dickey-Fuller",
+    "AIC": "Akaike Information Criterion",
+    "ACF": "AutoCorrelation Function",
+    "PACF": "Partial AutoCorrelation Function",
+    "VIF": "Variance Inflation Factor",
+    "OLS": "Ordinary Least Squares",
+    "RSS": "Residual Sum of Squares",
+    "DTW": "Dynamic Time Warping",
+    "STL": "Seasonal-Trend decomposition using LOESS",
+    "MAD": "Median Absolute Deviation",
+    "GRP": "Gross Rating Point",
+    "AF": "Average Frequency",
+    "DAU": "Daily Active Users",
+    "GA": "Google Analytics",
+    "UTM": "Urchin Tracking Module",
+    "MAPE": "Mean Absolute Percentage Error",
+    "PCA": "Principal Component Analysis",
+    "MTF": "Markov Transition Field",
+}
 FIGURATIVE_WORDS = ["출렁", "떠안", "스며들", "걷어내", "걸림돌", "우겨넣"]
 SECTION_SET = ["요약", "서론", "본론", "결론"]
 PROMPT_KINDS = {"info", "tip", "warning", "danger"}
@@ -127,7 +149,7 @@ def lint(path):
         bold_by_sec[cur] += len(bolds)
         marks += inline.count("<mark>")
         mbox = re.match(r"^\{: \.prompt-(\w+) \}", st)
-        if mbox:
+        if mbox and mbox.group(1) != "tip":
             total_boxes += 1
             box_by_sec[sub] += 1
             if mbox.group(1) not in PROMPT_KINDS:
@@ -156,6 +178,13 @@ def lint(path):
     if sec and sec.group(1) != "AI" and "결론" in h2 and not conclusion_has_limit:
         warnings.append("결론에 한계가 없다. 한계는 항상 결론에 포함한다")
     plain = re.sub(r"```.*?```", "", text, flags=re.S)
+    abbr_text = re.sub(r"\A---\n.*?\n---\n", "", plain, flags=re.S)
+    abbr_text = re.sub(r"\$\$.*?\$\$", "", abbr_text, flags=re.S)
+    abbr_text = re.sub(r"`[^`\n]*`|!\[[^\]]*\]\([^)]*\)|\]\([^)]*\)|^#.*$|^\[\^[^\]]+\]:.*$", "", abbr_text, flags=re.M)
+    for ab, full in ABBREVIATIONS.items():
+        m_ab = re.search(r"(?<![A-Za-z_])" + ab + r"(?![A-Za-z_])", abbr_text)
+        if m_ab and not abbr_text[m_ab.end():].startswith(f" ({full})"):
+            errors.append(f"{ab}가 처음 나오는 곳에 원어가 없다. '{ab} ({full})'로 쓴다")
     plain = re.sub(r"`[^`\n]*`", "", plain)
     plain = re.sub(r"\([^)\n]*\)", "", plain)
     for group in SYNONYM_GROUPS:
