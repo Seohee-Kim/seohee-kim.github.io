@@ -79,7 +79,12 @@ def lint(path):
     marks = total_boxes = 0
     has_math = False
     conclusion_has_limit = False
+    in_math = False
     for n, ln in enumerate(body.split("\n"), 1):
+        if ln.strip() == "$$":
+            in_math = not in_math
+        elif in_math and re.match(r"^\s*([-=+*]\s*$|[-+*]\s|#)", ln):
+            errors.append(f"{n}행: 독립 수식 안의 줄이 -, =, +, *, #로 시작한다. GitHub 미리보기가 제목이나 목록으로 읽으므로 앞 줄 끝에 붙인다")
         st = ln.strip()
         if st.startswith("```"):
             fence = not fence
