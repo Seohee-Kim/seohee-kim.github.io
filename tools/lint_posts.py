@@ -47,6 +47,8 @@ def lint(path):
     is_draft = "_drafts/" in path
     if is_draft and "published: false" not in head:
         errors.append("초안에는 published: false가 필요하다")
+    if not is_draft and "published: true" not in head:
+        errors.append("발행 글에는 published: true가 필요하다")
 
     # 본문: 코드 블록과 독립 수식을 제외하고 줄 단위 검사
     fence = disp = False

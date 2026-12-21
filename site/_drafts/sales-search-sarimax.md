@@ -1,5 +1,6 @@
 ---
 title: "매출과 자사명 검색량의 14일 주기 SARIMAX 분석"
+date: 2025-05-20 00:00:00 +0900
 section: DS
 tags: ["python", "sarimax", "time-series"]
 description: "SARIMAX로 매출과 자사명 검색량의 14일 주기를 적합하고, 두 모형에서 공통으로 유의한 이벤트를 확인한다."

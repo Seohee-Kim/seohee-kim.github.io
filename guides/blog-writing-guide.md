@@ -77,7 +77,7 @@
 ## 파일과 폴더
 
 - 초안은 `site/_drafts/`에 두고 머리말에 `published: false`를 넣는다.
-- 사용자가 발행을 요청한 글만 발행한다. 발행할 때는 `site/_posts/YYYY-MM-DD-slug.md`로 옮기고 `published: false`를 삭제한다.
+- 사용자가 발행을 요청한 글만 발행한다. 발행할 때는 `site/_posts/YYYY-MM-DD-slug.md`로 옮기고 `published`를 `true`로 바꾼다. 파일명의 날짜는 머리말의 `date`와 같게 쓴다.
 - `slug`는 영어 소문자와 하이픈으로 쓴다. `sql-notes`의 글 주소는 `/posts/sql-notes/`다.
 - 글에 넣는 이미지와 영상 같은 자산은 글의 파일명에서 날짜와 확장자를 뺀 이름으로 `site/assets/posts/<slug>/`에 모은다. 글에서는 `https://seohee-kim.github.io/assets/posts/<slug>/` 전체 주소로 참조한다. 전체 주소는 GitHub 미리보기와 발행 화면 양쪽에서 열린다. 초안이 발행돼도 자산 폴더와 URL은 그대로 둔다.
 - 분석 노트북은 비공개 `dev-archives`에 보관하고, 초안과 확장자를 제외한 같은 파일명을 쓴다. 초안 파일명을 바꾸면 연결된 노트북 파일명과 초안 안의 노트북 참조도 같은 작업에서 갱신한다. 제목만 바뀌거나 발행용 날짜 접두사만 생기면 노트북 파일명은 유지한다.
@@ -87,10 +87,11 @@
 ```yaml
 ---
 title: "글 제목"
-date: 2026-12-15 09:00:00 +0900
+date: 2025-05-20 00:00:00 +0900
 section: DA
 tags: ["sql", "bigquery"]
 description: "글의 핵심을 한두 문장으로 요약"
+published: false
 ---
 ```
 
@@ -99,13 +100,14 @@ description: "글의 핵심을 한두 문장으로 요약"
   - `DE` 데이터 엔지니어링
   - `DS` 통계 모형, 예측, 머신러닝
   - `AI` 생성형 AI와 에이전트 활용
-- `date`는 발행 시각을 한국 시간으로 쓰고 `+0900`을 붙인다.
+- `date`는 사용자가 지정하는 작성일이다. 한국 시간 기준으로 쓰고 `+0900`을 붙인다.
 - `tags`는 dev-guides의 GitHub Topics 작성 규칙과 같은 기준으로 쓴다. GitHub Topics의 플랫폼 제약도 똑같이 적용해, 한 글에 20개 이하로 쓰고 태그 하나는 50자 이하로 쓴다.
   - 언어 + 핵심 구현 기술로 구성한다. 글에서 직접 작성한 주요 언어는 필수로 지정한다.
   - Python 코드 안에서 직접 SQL을 작성해 주요 동작에 쓰면 `sql`도 지정한다.
   - 수집, 처리, 실행, 시각화 등 글의 구현에서 중요한 역할을 맡는 구체적인 기술명을 고른다. 같은 기술은 여러 글에 반복해서 지정할 수 있다.
   - 태그는 소문자, 숫자, 하이픈으로만 표기한다.
 - `description`은 목록과 검색 결과에 표시하는 요약이다.
+- `published`로 발행 여부를 관리한다. 초안은 `false`, 발행한 글은 `true`다.
 - `categories`는 쓰지 않는다. 글 분류는 `section`으로 한다.
 - `toc`, `math`, `mermaid` 스위치는 [서식 원칙](blog-markdown-reference.md)의 머리말 스위치를 따른다.
 
