@@ -100,6 +100,8 @@ def lint(path):
             has_math = True
         if "$$" in ln:
             has_math = True
+        if "탓에" in inline:
+            errors.append(f"{n}행: 탓에를 쓰지 않는다. 원인을 그대로 잇는 어미로 쓴다")
         for ch in BANNED_CHARS:
             if ch in ln:
                 errors.append(f"{n}행: 가운데점이나 긴 대시를 쓰지 않는다")
