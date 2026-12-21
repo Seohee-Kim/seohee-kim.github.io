@@ -12,6 +12,16 @@ import glob
 
 BANNED_CHARS = ["\u00b7", "\u2014"]  # 가운데점, 긴 대시
 EXTERNAL_REF_WORDS = ["노트북", "ipynb", "dev-archives", "원문 요청"]
+# 한 글에서 함께 쓰면 안 되는 같은 뜻의 용어. 괄호 안 풀이는 세지 않는다.
+SYNONYM_GROUPS = [
+    ("검색어", "키워드"), ("군집", "클러스터", "묶음"), ("모형", "모델"),
+    ("설명변수", "외생변수", "독립변수"), ("종속변수", "반응변수"),
+    ("자사명 검색량", "브랜드 검색량"), ("독자", "사용자", "이용자", "유저"),
+    ("OLS", "최소제곱"), ("릿지", "Ridge"), ("라쏘", "Lasso"),
+    ("결측값", "결측치"), ("추세", "트렌드"), ("실방문수", "방문객 수", "방문자 수"),
+    ("이례성 점수", "이상 점수"), ("세션 시간", "체류 시간"),
+    ("적합", "피팅"), ("교차검증", "교차 검증"),
+]
 FIGURATIVE_WORDS = ["출렁", "떠안", "스며들", "걷어내", "걸림돌", "우겨넣"]
 SECTION_SET = ["요약", "서론", "본론", "결론"]
 PROMPT_KINDS = {"info", "tip", "warning", "danger"}
@@ -136,6 +146,22 @@ def lint(path):
         errors.append(f"H2 구성이 {h2}다. 요약, 서론, 본론, 결론 순서로 쓴다")
     if sec and sec.group(1) != "AI" and "결론" in h2 and not conclusion_has_limit:
         warnings.append("결론에 한계가 없다. 한계는 항상 결론에 포함한다")
+    plain = re.sub(r"```.*?```", "", text, flags=re.S)
+    plain = re.sub(r"`[^`\n]*`", "", plain)
+    plain = re.sub(r"\([^)\n]*\)", "", plain)
+    for group in SYNONYM_GROUPS:
+        used = [f"{w} {plain.count(w)}회" for w in group if w in plain]
+        if len(used) > 1:
+            errors.append("용어가 통일되지 않았다: " + ", ".join(used) + ". 하나로 통일한다")
+    # 요약과 결론의 수치는 서론과 본론에 같은 값이 있어야 한다
+    parts = re.split(r"^## (.+)$", plain, flags=re.M)
+    secs = {parts[i].strip(): parts[i + 1] for i in range(1, len(parts) - 1, 2)}
+    base = secs.get("서론", "") + secs.get("본론", "")
+    for name in ("요약", "결론"):
+        body = re.sub(r"\[\^[^\]]+\]:.*", "", secs.get(name, ""))
+        for num in sorted(set(re.findall(r"-?\d[\d,]*(?:\.\d+)?", body))):
+            if num not in base:
+                errors.append(f"{name}의 수치 {num}이 서론과 본론에 없다. 본문에 근거가 있는 수치만 쓴다")
     for k, v in bold_by_sec.items():
         if v > 3:
             errors.append(f"'{k}' 절에 굵게가 {v}곳이다. 한 절 3곳 이하로 쓴다")
