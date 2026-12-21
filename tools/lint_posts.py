@@ -86,7 +86,7 @@ def lint(path):
         box_by_sec.setdefault(sub, 0)
         inline = re.sub(r"`[^`]*`", "", ln)
         bolds = [b for b in re.findall(r"\*\*([^*]+)\*\*", inline)
-                 if b not in ("정보", "팁", "주의", "위험")]
+                 if b not in ("정보", "팁", "풀이", "주의", "위험")]
         bold_by_sec[cur] += len(bolds)
         marks += inline.count("<mark>")
         mbox = re.match(r"^\{: \.prompt-(\w+) \}", st)
