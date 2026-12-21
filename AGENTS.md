@@ -12,6 +12,7 @@
 | --- | --- |
 | [.github/](.github/) | GitHub Actions 빌드, 링크 검사, Pages 배포 |
 | [guides/](guides/) | 블로그 작성 규칙과 화면 지침 |
+| [tools/](tools/) | 규약 검사 스크립트. 글을 고치면 `python3 tools/lint_posts.py`를 실행한다 |
 | [site/_drafts/](site/_drafts/) | 미발행 초안 |
 | [site/_posts/](site/_posts/) | 발행 글 |
 | [site/_tabs/](site/_tabs/) | 메뉴 컬렉션 |

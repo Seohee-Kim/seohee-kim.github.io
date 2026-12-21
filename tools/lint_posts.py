@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""글과 초안이 guides/의 규약을 지키는지 검사한다.
+
+사용법: python3 tools/lint_posts.py [파일...]
+파일을 주지 않으면 site/_posts와 site/_drafts의 모든 글을 검사한다.
+기계로 판정할 수 있는 규칙만 검사한다. 수치의 원문 대조, 용어 통일,
+전문 용어의 첫 등장 풀이는 발행 검증에서 사람이 확인한다.
+"""
+import re
+import sys
+import glob
+
+BANNED_CHARS = ["\u00b7", "\u2014"]  # 가운데점, 긴 대시
+EXTERNAL_REF_WORDS = ["노트북", "ipynb", "dev-archives", "원문 요청"]
+FIGURATIVE_WORDS = ["출렁", "떠안", "스며들", "걷어내", "걸림돌", "우겨넣"]
+SECTION_SET = ["요약", "서론", "본론", "결론"]
+PROMPT_KINDS = {"info", "tip", "warning", "danger"}
+
+
+EXEMPT = ["blog-format"]  # 마크다운 예시 글은 모든 서식을 보여주는 글이라 구조와 한도 규칙에서 제외한다
+
+
+def lint(path):
+    errors, warnings = [], []
+    if any(name in path for name in EXEMPT):
+        return [], []
+    text = open(path, encoding="utf-8").read()
+    parts = text.split("---\n", 2)
+    if len(parts) < 3:
+        return [f"{path}: 머리말이 없다"], []
+    head, body = parts[1], parts[2]
+
+    # 머리말
+    m = re.search(r'title: "(.*)"', head)
+    if not m:
+        errors.append("머리말에 title이 없다")
+    elif len(m.group(1)) > 35:
+        errors.append(f"제목이 {len(m.group(1))}자다. 35자 이내로 쓴다")
+    sec = re.search(r"section: (\w+)", head)
+    if not sec:
+        errors.append("머리말에 section이 없다")
+    for key in ["description:"]:
+        if key not in head:
+            errors.append(f"머리말에 {key}가 없다")
+    if "categories" in head:
+        errors.append("categories는 쓰지 않는다. section으로 분류한다")
+    is_draft = "_drafts/" in path
+    if is_draft and "published: false" not in head:
+        errors.append("초안에는 published: false가 필요하다")
+
+    # 본문: 코드 블록과 독립 수식을 제외하고 줄 단위 검사
+    fence = disp = False
+    h2 = []
+    cur = sub = "(머리말 아래)"
+    bold_by_sec, box_by_sec = {}, {}
+    marks = total_boxes = 0
+    has_math = False
+    for n, ln in enumerate(body.split("\n"), 1):
+        st = ln.strip()
+        if st.startswith("```"):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        if st == "$$":
+            disp = not disp
+            has_math = True
+            continue
+        if disp:
+            if "\\operatorname" in ln:
+                errors.append(f"{n}행: \\operatorname은 GitHub이 지원하지 않는다. \\mathrm을 쓴다")
+            if "\\_" in ln:
+                errors.append(f"{n}행: 수식 속 \\_는 GitHub 수식 인식을 깨뜨린다. 기호로 표기한다")
+            continue
+        if re.match(r"^# ", st):
+            errors.append(f"{n}행: 본문에 H1을 쓰지 않는다. 제목은 머리말 title에 둔다")
+        if re.match(r"^####", st):
+            errors.append(f"{n}행: H4 아래 단계는 쓰지 않는다")
+        if re.match(r"^## (?!#)", st):
+            h2.append(st[3:])
+            cur = st[3:]
+            sub = cur
+        if re.match(r"^### ", st):
+            sub = st[4:]
+        bold_by_sec.setdefault(cur, 0)
+        box_by_sec.setdefault(sub, 0)
+        inline = re.sub(r"`[^`]*`", "", ln)
+        bolds = [b for b in re.findall(r"\*\*([^*]+)\*\*", inline)
+                 if b not in ("정보", "팁", "주의", "위험")]
+        bold_by_sec[cur] += len(bolds)
+        marks += inline.count("<mark>")
+        mbox = re.match(r"^\{: \.prompt-(\w+) \}", st)
+        if mbox:
+            total_boxes += 1
+            box_by_sec[sub] += 1
+            if mbox.group(1) not in PROMPT_KINDS:
+                errors.append(f"{n}행: 안내 상자 종류 {mbox.group(1)}는 없다")
+        if re.search(r"(?<![\$\\])\$(?!\$)([^\$\n]+?)(?<!\$)\$(?!\$)", inline):
+            errors.append(f"{n}행: 단일 $ 인라인 수식은 렌더링되지 않는다. $$식$$으로 쓴다")
+            has_math = True
+        if "$$" in ln:
+            has_math = True
+        for ch in BANNED_CHARS:
+            if ch in ln:
+                errors.append(f"{n}행: 가운데점이나 긴 대시를 쓰지 않는다")
+        for w in EXTERNAL_REF_WORDS:
+            if w in inline:
+                errors.append(f"{n}행: 글 밖을 가리키는 표현({w})을 본문에 두지 않는다")
+        for w in FIGURATIVE_WORDS:
+            if w in inline:
+                warnings.append(f"{n}행: 비유어 의심({w}). 정확한 서술어로 바꿀 수 있는지 확인한다")
+
+    if sec and sec.group(1) != "AI" and h2 != SECTION_SET:
+        errors.append(f"H2 구성이 {h2}다. 요약, 서론, 본론, 결론 순서로 쓴다")
+    for k, v in bold_by_sec.items():
+        if v > 3:
+            errors.append(f"'{k}' 절에 굵게가 {v}곳이다. 한 절 3곳 이하로 쓴다")
+    if marks > 1:
+        errors.append(f"형광펜이 {marks}곳이다. 글 전체 1곳 이하로 쓴다")
+    for k, v in box_by_sec.items():
+        if v > 1:
+            errors.append(f"'{k}' 세부 절에 안내 상자가 {v}개다. 한 세부 절 1개 이하로 쓴다")
+    if total_boxes > 3:
+        errors.append(f"안내 상자가 {total_boxes}개다. 글 전체 3개 이하로 쓴다")
+    if has_math and "math: true" not in head:
+        errors.append("수식이 있는데 머리말에 math: true가 없다")
+    if "```mermaid" in body and "mermaid: true" not in head:
+        errors.append("Mermaid가 있는데 머리말에 mermaid: true가 없다")
+    return errors, warnings
+
+
+def main(argv):
+    files = argv or sorted(glob.glob("site/_posts/*.md") + glob.glob("site/_drafts/*.md"))
+    failed = False
+    for f in files:
+        errors, warnings = lint(f)
+        for e in errors:
+            print(f"오류  {f}: {e}")
+            failed = True
+        for w in warnings:
+            print(f"주의  {f}: {w}")
+    if not failed:
+        print(f"검사한 글 {len(files)}개, 규칙 위반 없음")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
