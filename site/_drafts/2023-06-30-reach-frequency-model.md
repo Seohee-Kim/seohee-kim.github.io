@@ -1,5 +1,6 @@
 ---
 title: "광고 도달 빈도 분포 예측 모형 설계와 검증"
+date: 2023-06-30 00:00:00 +0900
 section: DA
 tags: ["logistic-regression", "grp"]
 description: "GRP로 노출 횟수별 누적 도달률을 추정하는 모형을 설계하고, 검증에서 입력 조건에 따른 성능 차이를 구분한다."

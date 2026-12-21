@@ -1,5 +1,6 @@
 ---
 title: "검색량 시계열 군집화와 이상 탐지"
+date: 2026-01-09 00:00:00 +0900
 section: DA
 tags: ["python", "time-series", "clustering", "anomaly-detection"]
 description: "STL과 DTW로 검색량 추세가 비슷한 키워드를 묶고, 비교군 대비 전후 변화가 큰 키워드를 찾는다."
