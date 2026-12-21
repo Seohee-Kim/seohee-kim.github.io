@@ -1,6 +1,6 @@
 ---
 title: "KBS 스타연예 사용자 군집화와 두 번째 페이지 열람 분석"
-section: DS
+section: DA
 tags: ["python", "k-means", "logistic-regression"]
 description: "두 기간의 세션 시간으로 사용자를 군집화하고, 두 번째 페이지 열람 분류에서 정확도 88%와 재현율 4%의 차이를 해석한다."
 math: true

@@ -1,7 +1,7 @@
 ---
 title: "SARIMAX와 릿지, 라쏘로 찾은 쇼룸 방문수 연관 지표"
 date: 2025-07-28 00:00:00 +0900
-section: DS
+section: DA
 tags: ["python", "sarimax", "ridge", "lasso", "regression", "time-series"]
 description: "쇼룸 방문수와 관련이 높은 자사몰 행동을 시계열 모형과 규제 회귀로 찾고, 장바구니 담기와 구매하기 버튼 클릭의 해석과 후속 액션을 정리한다."
 math: true

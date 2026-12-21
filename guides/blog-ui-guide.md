@@ -10,23 +10,23 @@
 - 글꼴은 Pretendard Variable이다. [글꼴과 스크립트 설정](../site/theme/includes/metadata-hook.html)에서 글꼴, 다크 모드 기본값, 화면 모드 전환 스크립트를 불러온다.
 - 테마의 Font Awesome 아이콘 클래스는 [아이콘 설정](../site/theme/sass/site-icons.scss)에서 [Lucide 아이콘](../site/assets/icons/lucide/)과 [브랜드 로고](../site/assets/icons/brands/)로 바꿔 그린다. Lucide는 ISC 라이선스, 브랜드 로고는 Simple Icons(CC0)를 쓴다. 사이드바 메뉴, 사이드바 하단, 검색창, 화면 모드 버튼의 아이콘은 모두 16px이다.
 - 새 문구를 만들지 않고 기존 문구를 다시 쓴다. [문구 설정](../site/theme/data/locales/ko-KR.yml)에서 푸터, 글 하단 라이선스 문구와 같은 줄의 공유 문구(Share)를 영어로 바꾸고, 섹션 탭 이름을 등록한다. 적지 않은 문구는 테마의 한국어 문구를 쓴다.
-- 글은 카테고리 대신 섹션(DA, DE, DS, AI)으로 나눈다. 카테고리 페이지는 만들지 않는다.
+- 글은 카테고리 대신 섹션(DA, DE, AI)으로 나눈다. 카테고리 페이지는 만들지 않는다.
 - [파비콘](../site/theme/includes/favicons.html)은 GitHub 프로필 사진을 쓴다. 브라우저 탭 제목은 모든 페이지가 "페이지 이름 | Seohee Kim"이다. 홈은 [head](../site/theme/includes/head.html)에서 바꾼다.
 
 ## 페이지 머리와 기준선
 
-- 모든 페이지는 같은 머리 구조를 쓴다: 제목(사이드바 메뉴 이름) > 영어 설명 > 기준선 > 본문. [페이지 레이아웃](../site/theme/layouts/page.html)이 탭 페이지(DA, DE, DS, AI, 태그, 정보)를 그리고, [태그별 레이아웃](../site/theme/layouts/tag.html)과 [404](../site/assets/404.html)가 같은 구조를 쓴다. 영어 설명은 탭의 `subtitle`, 없으면 테마 영어 문구(Home, Tags, About)를 쓴다.
+- 모든 페이지는 같은 머리 구조를 쓴다: 제목(사이드바 메뉴 이름) > 영어 설명 > 기준선 > 본문. [페이지 레이아웃](../site/theme/layouts/page.html)이 탭 페이지(DA, DE, AI, 태그, 정보)를 그리고, [태그별 레이아웃](../site/theme/layouts/tag.html)과 [404](../site/assets/404.html)가 같은 구조를 쓴다. 영어 설명은 탭의 `subtitle`, 없으면 테마 영어 문구(Home, Tags, About)를 쓴다.
 - 오른쪽 패널의 위쪽은 모든 페이지에서 설명 아래 기준선(본문 시작선)에 맞춘다. 정렬 규칙은 [레이아웃 기준선](../site/assets/css/layout-grid.scss)에 둔다.
 - 상단 바 아래 선과 푸터 위 선은 사이드바 하단 선처럼 본문 영역 양끝까지 긋는다.
 
 ## 사이드바
 
-- 메뉴는 홈 아래 DA, DE, DS, AI를 두고, 태그와 정보는 독립 메뉴로 둔다.
+- 메뉴는 홈 아래 DA, DE, AI를 두고, 태그와 정보는 독립 메뉴로 둔다.
 - 하단의 GitHub과 RSS 버튼은 간격 0.5rem으로 붙여 둔다.
 
 ## 상단 바
 
-- [상단 경로](../site/theme/includes/topbar.html)는 메뉴 계층을 표시한다. 글 페이지에서는 홈 > 섹션(DA, DE, DS, AI) > 글 제목 순서로 표시한다. 상단 경로와 푸터 글자는 같은 크기와 색을 쓴다.
+- [상단 경로](../site/theme/includes/topbar.html)는 메뉴 계층을 표시한다. 글 페이지에서는 홈 > 섹션(DA, DE, AI) > 글 제목 순서로 표시한다. 상단 경로와 푸터 글자는 같은 크기와 색을 쓴다.
 - 검색창과 화면 모드 버튼은 같은 높이(2rem)다.
 
 ## 오른쪽 패널
@@ -51,7 +51,7 @@
 
 ## 섹션 목록과 태그별 목록
 
-- [글 목록 행](../site/theme/includes/section-list.html)은 섹션 탭(DA, DE, DS, AI)과 태그별 페이지가 함께 쓴다.
+- [글 목록 행](../site/theme/includes/section-list.html)은 섹션 탭(DA, DE, AI)과 태그별 페이지가 함께 쓴다.
 - 빈 상태 문구(아직 발행한 글이 없습니다.)는 목록 요약 글과 같은 크기, 더 연한 색이고 아래 선이 없다.
 
 ## 글 화면

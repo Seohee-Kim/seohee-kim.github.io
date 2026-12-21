@@ -1,7 +1,7 @@
 ---
 title: AI
 icon: fas fa-robot
-order: 4
+order: 3
 subtitle: Artificial Intelligence
 ---
 

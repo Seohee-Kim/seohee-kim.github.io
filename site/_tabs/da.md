@@ -2,7 +2,7 @@
 title: DA
 icon: fas fa-chart-bar
 order: 1
-subtitle: Data Architecture & Analytics
+subtitle: Data Analytics
 ---
 
 {::nomarkdown}

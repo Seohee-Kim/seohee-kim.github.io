@@ -49,6 +49,8 @@ def lint(path):
     sec = re.search(r"section: (\w+)", head)
     if not sec:
         errors.append("머리말에 section이 없다")
+    elif sec.group(1) not in ("DA", "DE", "AI"):
+        errors.append(f"section {sec.group(1)}은 쓰지 않는다. DA, DE, AI 중 하나를 쓴다")
     for key in ["description:"]:
         if key not in head:
             errors.append(f"머리말에 {key}가 없다")

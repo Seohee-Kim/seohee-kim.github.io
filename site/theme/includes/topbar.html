@@ -31,7 +31,7 @@
             {% if page.collection == 'tabs' %}
               <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
             {% else %}
-              {%- comment -%} 글의 section(DA, DE, DS, AI) 탭을 홈과 글 제목 사이에 넣는다. {%- endcomment -%}
+              {%- comment -%} 글의 section(DA, DE, AI) 탭을 홈과 글 제목 사이에 넣는다. {%- endcomment -%}
               {% if page.section %}
                 {% assign section_url = page.section | downcase | prepend: '/' | append: '/' %}
                 {% assign section_tab = site.tabs | where: 'url', section_url | first %}

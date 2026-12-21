@@ -1,5 +1,5 @@
 {%- comment -%}
-  글 목록 행. 섹션 탭(DA, DE, DS, AI)과 태그별 페이지가 같은 모양으로 쓴다.
+  글 목록 행. 섹션 탭(DA, DE, AI)과 태그별 페이지가 같은 모양으로 쓴다.
   사용법: {% include section-list.html section="DA" %}
           {% include section-list.html posts=page.posts %}
 {%- endcomment -%}
@@ -73,7 +73,7 @@
                   <i class="far fa-calendar fa-fw me-1"></i>
                   {% include datetime.html date=post.date lang=lang %}
 
-                  <!-- 분류: 카테고리 대신 글의 섹션(DA, DE, DS, AI)을 보여준다 -->
+                  <!-- 분류: 카테고리 대신 글의 섹션(DA, DE, AI)을 보여준다 -->
                   {% if post.section %}
                     <i class="far fa-folder-open fa-fw me-1"></i>
                     <span class="post-section">{{ post.section }}</span>
