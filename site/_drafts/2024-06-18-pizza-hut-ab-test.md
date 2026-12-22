@@ -1,5 +1,6 @@
 ---
 title: "피자헛 A/B 테스트의 퍼널 전환율 검정"
+date: 2024-06-18 00:00:00 +0900
 section: DA
 tags: ["python", "ab-test", "bayesian", "bootstrap"]
 description: "피자헛 A/B 테스트의 퍼널 전환율을 두 비율 검정, 베이지안 추론, 부트스트랩으로 비교한다."
