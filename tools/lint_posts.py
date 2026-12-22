@@ -41,6 +41,7 @@ ABBREVIATIONS = {
     "GA": "Google Analytics",
     "GA4": "Google Analytics 4",
     "GTM": "Google Tag Manager",
+    "PDP": "Product Detail Page",
     "UTM": "Urchin Tracking Module",
     "MAPE": "Mean Absolute Percentage Error",
     "PCA": "Principal Component Analysis",
