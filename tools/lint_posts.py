@@ -39,6 +39,8 @@ ABBREVIATIONS = {
     "AF": "Average Frequency",
     "DAU": "Daily Active Users",
     "GA": "Google Analytics",
+    "GA4": "Google Analytics 4",
+    "GTM": "Google Tag Manager",
     "UTM": "Urchin Tracking Module",
     "MAPE": "Mean Absolute Percentage Error",
     "PCA": "Principal Component Analysis",
@@ -182,7 +184,7 @@ def lint(path):
     abbr_text = re.sub(r"\$\$.*?\$\$", "", abbr_text, flags=re.S)
     abbr_text = re.sub(r"`[^`\n]*`|!\[[^\]]*\]\([^)]*\)|\]\([^)]*\)|^#.*$|^\[\^[^\]]+\]:.*$", "", abbr_text, flags=re.M)
     for ab, full in ABBREVIATIONS.items():
-        m_ab = re.search(r"(?<![A-Za-z_])" + ab + r"(?![A-Za-z_])", abbr_text)
+        m_ab = re.search(r"(?<![A-Za-z_])" + ab + r"(?![A-Za-z0-9_])", abbr_text)
         if m_ab and not abbr_text[m_ab.end():].startswith(f" ({full})"):
             errors.append(f"{ab}가 처음 나오는 곳에 원어가 없다. '{ab} ({full})'로 쓴다")
     plain = re.sub(r"`[^`\n]*`", "", plain)
