@@ -145,6 +145,10 @@ def lint(path):
         bold_by_sec.setdefault(cur, 0)
         box_by_sec.setdefault(sub, 0)
         inline = re.sub(r"`[^`]*`", "", ln)
+        if not in_math:
+            tilde_text = re.sub(r"\$\$.*?\$\$|~~|\]\([^)]*\)|https?://\S+", "", inline)
+            if re.search(r"(?<!\\)~", tilde_text):
+                errors.append(f"{n}행: 범위 물결표를 \\~로 쓰지 않았다. GitHub 미리보기에서 취소선이 된다")
         if re.search(r"!\[[^\]]*\]\([^)]*\)", ln) and re.sub(r"!\[[^\]]*\]\([^)]*\)(\{:[^}]*\})?", "", ln).strip():
             errors.append(f"{n}행: 이미지와 문장이 같은 줄에 있다. 이미지는 단독 문단으로 둔다")
         bolds = [b for b in re.findall(r"\*\*([^*]+)\*\*", inline)
